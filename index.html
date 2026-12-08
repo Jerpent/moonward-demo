@@ -524,6 +524,60 @@ button.shelf-card:hover, button.shelf-card:focus-visible { border-color: var(--m
 <script>
 (() => {
 'use strict';
+const _x234 = [];
+const _x233 = [];
+const _x235 = () => false;
+const candleKey = () => "";
+const candleLen = () => 0;
+const candleText = () => "";
+const candleMult = s => 1;
+const candleTalent = () => 1;
+const candleMoon = () => 1;
+const candleCost = a => 1;
+const _x239 = {};
+const _x242 = () => false;
+const _x241 = () => 0;
+const _x240 = a => 1;
+const _x243 = () => false;
+const fame = () => 0;
+const _x238 = [];
+const tested = () => false;
+const _x246 = () => false;
+const _x247 = () => 0;
+const loreTier = () => false;
+const _x245 = () => false;
+const fogMult = () => 1;
+const supplies = () => 0;
+const _x244 = () => {};
+const _x248 = {};
+const _x249 = () => "";
+const weather = () => "";
+const _x197 = () => false;
+const _x250 = a => 1;
+const _x251 = () => "";
+const focusOn = () => false;
+const focusSet = () => [];
+const focusMult = s => 1;
+const focusCost = a => 1;
+const _x231 = {};
+const _x232 = () => false;
+const CROPS = {};
+const farm = () => ({ rows: [] });
+const _x252 = () => [];
+const _x253 = () => "";
+const _x195 = () => {};
+const _x201 = a => 1;
+const _x200 = () => {};
+const _x196 = () => {};
+const _x198 = () => "";
+const _x199 = () => {};
+const _x257 = () => false;
+const _x202 = () => null;
+const _x203 = () => 1;
+const FELLOW_DEFS = [];
+const _x261 = [];
+const RIVALS = [];
+const _x204 = () => {};
 
 const LOVE_NOTE = '';
 
@@ -537,7 +591,7 @@ const BASE_DAY = 6 * 60;
 const HEALED_DAY = 120;
 const DAWN = 6 * 60;
 const MAX_BANK_BASE = 14 * 24 * 3600;
-const maxBank = () => MAX_BANK_BASE * (S && S.flags && S.flags._xfar ? 1.5 : 1) * (S && (S._x164 || []).includes('light') ? 2 : 1);
+const maxBank = () => MAX_BANK_BASE * (S && S.flags && S.flags._xfar ? 1.5 : 1) * (S && (S._x165 || []).includes('light') ? 2 : 1);
 const MOON_PIECES = 12;
 
 const STAT_KEYS = ['hop', 'sniff', 'charm', 'smarts', 'grit'];
@@ -561,7 +615,7 @@ const BEAR_TAGS = {
   social: { mult: .9,  skill: 'heart',    note: 'A little faster with Bear once his knack grows: everyone likes Bear' },
   brave:  { mult: .85, skill: 'bravery',  note: 'A little faster with Bear once his knack grows: he goes first' },
   sneak:  { mult: 1.6, skill: 'heart',    note: 'Slower with Bear: he is not subtle' },
-  _x170:   { mult: 1,   skill: 'heart',    note: 'Good company: his way of it is a shared moment, not speed' },
+  _x171:   { mult: 1,   skill: 'heart',    note: 'Good company: his way of it is a shared moment, not speed' },
 };
 
 const MOON_PHASES = [
@@ -680,7 +734,7 @@ const FILM_TEXT = {
 const BRIAR_REVEAL = 75;
 const auroraKnown = () => P('briar') >= BRIAR_REVEAL;
 const briarName = () => (auroraKnown() ? 'Aurora' : 'Briar Rose');
-const auroraText = (text, afterReveal) => (text = typeof text === 'function' ? text() : text, text = String(text).includes('{_x185}') ? String(text).replace(/\{frog\}/g, _x197()) : text, afterReveal && auroraKnown() ? String(text).replace(/Briar Rose/g, 'Aurora') : text);
+const auroraText = (text, afterReveal) => (text = typeof text === 'function' ? text() : text, text = String(text).includes('{_x186}') ? String(text).replace(/\{frog\}/g, _x198()) : text, afterReveal && auroraKnown() ? String(text).replace(/Briar Rose/g, 'Aurora') : text);
 
 const lightOn = () => P('fairies') >= 25 && !!S.flags.film;
 const has = id => !!(S.album && S.album[id]);
@@ -792,7 +846,7 @@ const PROJECT_BEATS = {
   ],
 };
 
-const florinOn = () => !!S.flags._x179 && !S.flags._x133;
+const florinOn = () => !!S.flags._x180 && !S.flags._x133;
 const MOON_HINTS = [
   [() => S.act === 0 && S.loop <= 2, '...little one... can you hear me? ...a piece of me fell into the woods... your dog went after it... look for her trail...'],
   [() => S.act === 0 && P('meadow') < 6, 'Ask around the meadow first. Someone here saw which way she went.'],
@@ -821,8 +875,8 @@ function freshSave() {
     seen: {}, reached: { 0: true }, flags: { held: false }, signs: {},
     mastery: {}, proj: {},
     bear: { unlocked: false, skill: blank(BEAR_KEYS), knack: {} },
-    _x181: { ans: [0, 1, 2].map(() => (Math.random() < .5 ? 'left' : 'right')), known: [null, null, null] },
-    _x188: { ans: [0, 1].map(() => ['sweet', 'sad', 'true'][Math.floor(Math.random() * 3)]).concat(['true']), tried: [[], [], []] },
+    _x182: { ans: [0, 1, 2].map(() => (Math.random() < .5 ? 'left' : 'right')), known: [null, null, null] },
+    _x189: { ans: [0, 1].map(() => ['sweet', 'sad', 'true'][Math.floor(Math.random() * 3)]).concat(['true']), tried: [[], [], []] },
     queue: [],
     journal: [], speed: 1, wins: 0, savedAt: 0, lastSeen: Date.now(), bank: 0, introSeen: false,
     lastHint: '', lastHintLoop: 0, moonPieces: 0, unlocked: {}, album: {}, basketTier: 0, tut: 0, notices: [], noticeSeq: 1,
@@ -866,11 +920,11 @@ function normalize(s) {
   out.bear = Object.assign(f.bear, out.bear);
   out.bear.skill = Object.assign(blank(BEAR_KEYS), out.bear.skill);
   out.bear.knack = Object.assign({}, out.bear.knack);
-  if (!out._x181 || !Array.isArray(out._x181.ans)) out._x181 = f._x181;
-  if (!out._x188 || !Array.isArray(out._x188.ans) || !Array.isArray(out._x188.tried)) out._x188 = f._x188;
+  if (!out._x182 || !Array.isArray(out._x182.ans)) out._x182 = f._x182;
+  if (!out._x189 || !Array.isArray(out._x189.ans) || !Array.isArray(out._x189.tried)) out._x189 = f._x189;
   if ((s && s.v || 0) < 3 && s) {
     if (out.act >= 1) out.reached[14] = true;
-    if (out.flags._x179) out.flags._x133 = true;
+    if (out.flags._x180) out.flags._x133 = true;
     out.v = 3;
   }
   out.queue = (out.queue || []).filter(e => e && A[e.id] && e.n >= 0);
@@ -880,22 +934,22 @@ function normalize(s) {
 const snapPlan = () => (S.queue || []).map(e => Object.assign({}, e, e.recipe ? { recipe: Object.assign({}, e.recipe) } : {}));
 function freshLoop() {
   const l = {
-    time: 0, zone: 0, _x159: 0,
+    time: 0, zone: 0, _x160: 0,
     stat: blank(STAT_KEYS),
     inv: blank(Object.keys(ITEMS)),
-    used: {}, good: {}, nyla: !!(typeof S !== 'undefined' && S && S.flags && (S.flags._x161 || S.flags._xfar || (S._x164 || []).includes('protect'))), jar: false,  buffs: {}, fellow: {}, fed: false, lantern: false, begun: false, waiting: false,
+    used: {}, good: {}, nyla: !!(typeof S !== 'undefined' && S && S.flags && (S.flags._x162 || S.flags._xfar || (S._x165 || []).includes('protect'))), jar: false,  buffs: {}, fellow: {}, fed: false, lantern: false, begun: false, waiting: false,
     bear: false, bearStam: 0, bearAsleep: false, knacked: {},
-    _x255: 0, _x174: false, sand: false, _x130: false, _x129: false, inside: false,
-    _x235: 0, _x236: false, wave: false, pass: false, candle: null, milk: 0, _x143: false, link: false, outfit: null,
+    _x256: 0, _x175: false, sand: false, _x130: false, _x129: false, inside: false,
+    _x236: 0, _x237: false, wave: false, pass: false, candle: null, milk: 0, _x143: false, link: false, outfit: null,
     qi: 0, curUid: null, done: {}, skipped: {}, prog: 0, started: false, withBear: false,
     endNow: null,
     today: snapPlan(),
     trackAtDawn: Object.assign({}, S.track),
   };
   if (S.flags._xfar) l.inv._x52 = 1;
-  if (_x218()) _x222(l);
+  if (_x219()) _x223(l);
   if (S.flags._x133) l.inv.pill = 1;
-  if (typeof S !== 'undefined' && S && (S._x164 || []).includes('wake') && S.bear && S.bear.unlocked) { l.bear = true; l.bearStam = bearMax(); }
+  if (typeof S !== 'undefined' && S && (S._x165 || []).includes('wake') && S.bear && S.bear.unlocked) { l.bear = true; l.bearStam = bearMax(); }
   return l;
 }
 
@@ -909,11 +963,11 @@ const pctOfExp = (exp, k) => Math.min(100, (-9 + Math.sqrt(81 + 4 * exp / k)) / 
 const pctRaw = id => pctOfExp(S.track[id], TRACKS[id].k);
 const P = id => Math.floor(id === 'burrow' && S.prologueTrack ? Math.max(pctRaw(id), pctOfExp(S.prologueTrack, TRACKS.burrow.k)) : pctRaw(id));
 
-const moonIdx = () => (_x218() && S.away.id === '_x140' ? 4 : _x218() && S.away.id === '_x187' ? 0 : (S.loop - 1 + (_x218() ? S.books[S.away.id].day || 0 : 0)) % 8);
+const moonIdx = () => (_x219() && S.away.id === '_x140' ? 4 : _x219() && S.away.id === '_x188' ? 0 : (S.loop - 1 + (_x219() ? S.books[S.away.id].day || 0 : 0)) % 8);
 const moonLight = () => (1 - Math.cos(2 * Math.PI * moonIdx() / 8)) / 2;
 const moonHealed = () => S.moonPieces || 0;
 
-const moonShine = () => Math.max(0, moonHealed() - (S.flags && S.flags._x180 && !S.flags._x160 ? 0.7 : 0)) / MOON_PIECES;
+const moonShine = () => Math.max(0, moonHealed() - (S.flags && S.flags._x181 && !S.flags._x161 ? 0.7 : 0)) / MOON_PIECES;
 const moonPower = () => (S.signs.cancer ? 2 : 1) * (P('briar') >= 80 ? 1.5 : 1) * (1 + 0.1 * moonHealed()) * (1 + 0.05 * ph('_x96'));
 const moonTalent = () => 1 + 0.3 * moonLight() * moonPower() * candleMoon();
 
@@ -925,10 +979,10 @@ const driftBonus = () => Math.min(0.3, driftLvl() * (farDone('_x15') ? 0.075 : 0
 const trophy = t => !!S.drift.trophies[t];
 const PROLOGUE_START = 20 * 60, PROLOGUE_LEN = Infinity;
 const dayStart = () => (inPrologue() ? PROLOGUE_START : DAWN - dawnBonus());
-const dayLen = () => inPrologue() ? PROLOGUE_LEN : _x218() ? _x215 : BASE_DAY + HEALED_DAY * moonHealed() + (S.flags && S.flags._xfar ? 20 : 0) + (S.flags && S.flags._xfar && moonIdx() === 4 ? 20 : 0) + dawnBonus() + (S.flags._x53 ? 40 : 0) + _x254() + L._x159;
+const dayLen = () => inPrologue() ? PROLOGUE_LEN : _x219() ? _x216 : BASE_DAY + HEALED_DAY * moonHealed() + (S.flags && S.flags._xfar ? 20 : 0) + (S.flags && S.flags._xfar && moonIdx() === 4 ? 20 : 0) + dawnBonus() + (S.flags._x53 ? 40 : 0) + _x255() + L._x160;
 
-const _x253 = () => ((S.shrines || {}).plateau || 0) + ((S.shrines || {}).old || 0);
-const _x254 = () => 6 * Math.floor(_x253() / 4);
+const _x254 = () => ((S.shrines || {}).plateau || 0) + ((S.shrines || {}).old || 0);
+const _x255 = () => 6 * Math.floor(_x254() / 4);
 const talentRate = () => (farDone('_x80') ? 1.1 : 1) * (1 + 0.05 * ph('_x97')) * 0.15 * candleTalent() * (trophy('cup') ? 1.05 : 1) * (farDone('farOwlBooks') ? 1.15 : 1) * (P('owl') >= 50 ? 1.5 : 1) * (L.jar ? 2 : 1) * moonTalent();
 const fairyMult = s => (FAIRIES.some(([at, fs]) => fs === s && P('fairies') >= at) ? (farDone('_x8') ? 1.35 : 1.25) : 1);
 const signMult = s => Object.entries(SIGNS).reduce((m, [id, g]) => m * (S.signs[id] && g.stat === s ? 1.15 : 1), 1) * 1;
@@ -939,7 +993,7 @@ const photoMult = s => (s === 'grit' ? phm('_x39') : 1) * (s === 'smarts' ? phm(
 const buff = n => !!(L.buffs && L.buffs[n] > L.time);
 const fellow = n => !!(L.fellow && L.fellow[n]);
 const fellowMax = () => (0 >= 100 ? 3 : 2);
-const buffMult = s => (s === 'hop' ? (trophy('gold') ? 1.1 : 1) : 1) * (buff('_x71') ? 1.25 : 1) * (s === 'grit' && buff('_x32') ? 1.5 : 1) * (s === 'sniff' && fellow('_x166') ? 1.5 : 1) * farMult(s);
+const buffMult = s => (s === 'hop' ? (trophy('gold') ? 1.1 : 1) : 1) * (buff('_x71') ? 1.25 : 1) * (s === 'grit' && buff('_x32') ? 1.5 : 1) * (s === 'sniff' && fellow('_x167') ? 1.5 : 1) * farMult(s);
 const expMult = s => focusMult(s) * buffMult(s) * candleMult(s) * (1 + 0.1 * lvl(S.talent[s])) * (L.nyla && s === 'sniff' ? 2 : 1) * fairyMult(s) * signMult(s) * photoMult(s);
 const wl = a => Object.entries(a.stats).reduce((t, [s, w]) => t + w * lvl(L.stat[s]), 0);
 const mLvl = id => Math.floor(Math.sqrt(S.mastery[id] || 0));
@@ -956,15 +1010,15 @@ const mainTrait = a => Object.entries(a.stats || {}).sort((x, y) => y[1] - x[1])
 const skillFor = a => (a.timeGate ? a.timeGate[0] : skillOf(a) || TRAIN_SKILL[mainTrait(a)] || 'balance');
 
 const calLvl = act => (arriveLvl(act) + arriveLvl(act + 1)) / 2;
-const _x223 = a => { const sd = ZONES[a.zone].side, bk = sd && _x214[sd] && S.books && S.books[sd]; return bk && bk.cal ? bk.cal[skillFor(a)] : null; };
-const progOf = a => (a.pro ? 1 : progX(skillN(skillFor(a))) / progX(a.timeGate ? a.timeGate[1] : _x223(a) ?? calLvl(actOf(a))));
+const _x224 = a => { const sd = ZONES[a.zone].side, bk = sd && _x215[sd] && S.books && S.books[sd]; return bk && bk.cal ? bk.cal[skillFor(a)] : null; };
+const progOf = a => (a.pro ? 1 : progX(skillN(skillFor(a))) / progX(a.timeGate ? a.timeGate[1] : _x224(a) ?? calLvl(actOf(a))));
 const MIN_COST = 0.1;
 const paceKind = a => (a.train ? 'r' : a.travel ? 't' : a.project ? 'p' : a.track ? 'x' : a.limited ? 'g' : 's');
 const paced = a => !(a.pro || a.photo || a._x107);
 function paceBase(a) {
   const b = baseCost(a);
   if (!paced(a) || typeof b !== 'number') return b;
-  if (a.timeGate) return Math.max(b * 3, 0.6 * (_x219(a.zone) ? _x215 : BASE_DAY + HEALED_DAY * actOf(a)));
+  if (a.timeGate) return Math.max(b * 3, 0.6 * (_x220(a.zone) ? _x216 : BASE_DAY + HEALED_DAY * actOf(a)));
   const k = paceKind(a), [m, min] = PACE[k];
   return Math.max(min * GAME_MIN_PER_SEC, b * m) * (k === 'x' && !ZONES[a.zone].side ? BAR_CUT[actOf(a)] || 1 : 1);
 }
@@ -977,14 +1031,14 @@ const bearLvl = k => lvl(S.bear.skill[k] * 0.4);
 const bearMax = () => (30 * ph('_x88')) + (30 * ph('_x59')) + (30 * ph('_x92')) + (farDone('_x2') && moonIdx() === 0 ? 30 : 0) + (30 * ph('_x94')) + (30 * ph('_x66')) + (farDone('_x81') ? 30 : 0) + (farDone('_x9') ? 30 : 0) + (30 * ph('_x13')) + (farDone('_x78') ? 60 : 0) + (farDone('_x103') ? 30 : 0) + (30 * ph('_x114')) + 240 + 25 * bearLvl('heart') + (30 * ph('_x69')) + (30 * ph('_x86')) + (30 * ph('_x22')) + (trophy('silver') ? 15 : 0);
 const knack = id => S.bear.knack[id] || 0;
 function bearMult(a) {
-  const t = BEAR_TAGS[a.bear && a.bear.tag || '_x170'];
+  const t = BEAR_TAGS[a.bear && a.bear.tag || '_x171'];
   const skillBoost = t.mult < 1 ? 1 + bearLvl(t.skill) / 30 : 1;
   if (t === BEAR_TAGS.sneak && L.bwNoSneak && L.bwNoSneak[a.id]) return 1;
   if (t.mult < 1 && knack(a.id) < 2) return 1;
   return t.mult / skillBoost * (BW_TAGS.has(a.bear && a.bear.tag) ? 1 : 1 - 0.08 * knack(a.id));
 }
 
-const BW_TAGS = new Set(['heavy', 'social', 'brave', '_x170', 'sneak', 'drive']);
+const BW_TAGS = new Set(['heavy', 'social', 'brave', '_x171', 'sneak', 'drive']);
 const bwOf = a => (a && (BEAR_WAYS[a.id] || (/^door_/.test(a.id) ? BEAR_WAYS._x154 : null))) || null;
 const BW_CACHE = {};
 function bwOps(a) {
@@ -1004,7 +1058,7 @@ const bwHas = (ops, op) => !!ops && ops.some(o => o[0] === op);
 const bwGet = (ops, op) => (ops ? ops.find(o => o[0] === op) : null);
 const bwAway = () => !!(L.bwErrand && L.time < L.bwErrand.at);
 function bwGive(k, n) {
-  if (k === 'seed') { const cs = _x251(); if (!cs.length) return; k = 'seed_' + cs[0]; }
+  if (k === 'seed') { const cs = _x252(); if (!cs.length) return; k = 'seed_' + cs[0]; }
   if (MATERIALS[k]) addMat(k, n); else inv()[k] = (inv()[k] || 0) + n;
 }
 const bwGoodLabel = k => { const g = k === 'seed' ? { icon: '🌰', name: 'Seed packets' } : MATERIALS[k] || ITEMS[k]; return g ? g.icon + ' ' + g.name : k; };
@@ -1045,18 +1099,18 @@ function bwApply(a, ops) {
     else if (op === 'errand' || op === 'errandBar') { if (!L.bwErrand && !bearNeededLater(a)) L.bwErrand = { id: a.id, at: Math.max(L.time, dayLen() * 0.75), give: op === 'errand' ? [x, y] : null, bar: op === 'errandBar' ? [x, y] : null }; }
     else if (op === 'freePiece') { L.bwPiece = L.bwPiece || {}; if (!L.bwPiece[x]) { L.bwPiece[x] = true; projAdd(x, 1); } }
     else if (op === 'reveal') bwScout(a);
-    else if (op === 'talent') { const s = x === '_x169' ? _x230[(S._x164 || []).slice(-1)[0]] || mainTrait(a) : x; S.talent[s] = (S.talent[s] || 0) + 2 * (a.stats[s] || 0.5) * cost(a, true) * expMult(s) * talentRate() * 0.5; }
-    else if (op === '_x259') (L.bwNoSneak = L.bwNoSneak || {})[x] = true;
+    else if (op === 'talent') { const s = x === '_x170' ? _x231[(S._x165 || []).slice(-1)[0]] || mainTrait(a) : x; S.talent[s] = (S.talent[s] || 0) + 2 * (a.stats[s] || 0.5) * cost(a, true) * expMult(s) * talentRate() * 0.5; }
+    else if (op === '_x260') (L.bwNoSneak = L.bwNoSneak || {})[x] = true;
     else if (op === 'nextTo') { if (a.to != null) (L.bwNext = L.bwNext || {})['z' + a.to] = x; }
-    else if (op === '_x258') { if (_x256()) bwGive('_x82', 1); else (L.bwNext = L.bwNext || {}).z106 = 20; }
-    else if (op === '_x257') { if (!L.bwGrew) { const r = farm().rows.find(r => !r.ripe); if (r) { L.bwGrew = true; r.stage++; if (r.stage >= CROPS[r.crop].days) r.ripe = true; } } }
+    else if (op === '_x259') { if (_x257()) bwGive('_x82', 1); else (L.bwNext = L.bwNext || {}).z106 = 20; }
+    else if (op === '_x258') { if (!L.bwGrew) { const r = farm().rows.find(r => !r.ripe); if (r) { L.bwGrew = true; r.stage++; if (r.stage >= CROPS[r.crop].days) r.ripe = true; } } }
     else if (op === 'sticker') { S.bwFlags = S.bwFlags || {}; S.bwFlags[x] = true; }
     else if (op === 'memory') {
       S.bwMem = S.bwMem || {};
       if (!S.bwMem[a.id]) { S.bwMem[a.id] = S.loop; if (!PRED) story('📷 A memory with Bear: ' + (x || w.n) + '. It\'s in the Lore book now, under Bear\'s ways.', 'big'); }
       if (L.bear) L.bearStam = Math.min(bearMax(), L.bearStam + 60);
     } else if (op === 'forecast') {
-      if (!PRED) { let d = 1; while (d <= 8 && _x248(S.loop + d) !== 'storm') d++; bearSays(d <= 8 ? `Alice says the next storm is ${d === 1 ? 'tomorrow' : 'in ' + d + ' days'}. Thunderstorm Baseball, then.` : 'Alice says no storm this week.'); }
+      if (!PRED) { let d = 1; while (d <= 8 && _x249(S.loop + d) !== 'storm') d++; bearSays(d <= 8 ? `Alice says the next storm is ${d === 1 ? 'tomorrow' : 'in ' + d + ' days'}. Thunderstorm Baseball, then.` : 'Alice says no storm this week.'); }
     }
   }
 }
@@ -1074,15 +1128,15 @@ function cost(a, withBear) {
   if (L && L._x151 === 'lantern' && a.zone === 60 && a.id !== '_x151') c *= 0.75;
   if (a.zone === 45 && !a.travel) c *= L.bwFogFree ? 1 : fogMult();
   if (a.id === '_x79' && L.bw_race) c *= 0.8;
-  c *= _x249(a) * focusCost(a);
+  c *= _x250(a) * focusCost(a);
   if (a.drives) c *= 1 - driftBonus();
-  c *= _x239(a);
-  if (a.downhill && _x242()) c *= 0.3;
+  c *= _x240(a);
+  if (a.downhill && _x243()) c *= 0.3;
   if (/^gate\d$/.test(a.id) && farDone('_x27')) c *= 0.5;
   if (withBear) c *= bearMult(a) * (farDone('_x74') && a.bear && a.bear.tag === 'brave' ? 0.85 : 1);
   if (a.travel && actOf(a) === 4 && a.zone !== 0 && farDone('_x75')) c *= 0.5;
   if (withBear && a.travel) c *= (farDone('_x10') ? 0.9 : 1);
-  c *= _x200(a);
+  c *= _x201(a);
   if (a.train && farDone('_x3')) c *= 0.9;
   if (a.travel && L.shoutReady) return MIN_COST;
   if (L.bwFree && L.bwFree[a.id] && S.mastery[a.id] > 0) return MIN_COST;
@@ -1109,7 +1163,7 @@ const SKILL_FROM = {
   riddles: [["Vixini's cups", 7], ["the innkeeper's riddles", 7], ["Kendra's loopholes", 20], ['the Old Shrines', 27]],
   swordplay: [["Indigo's footwork", 4], ['sparring with Link', 24]],
   creatures: [['Nyla', 0], ['Viola', 21], ['the horses', 24], ['the Swarm', 35], ['the _x45', 60]],
-  moonmagic: [['moon water', 2], ['spell jars', 2], ['candle magic', 19], ['_x35', 62], ['_x164', 61]],
+  moonmagic: [['moon water', 2], ['spell jars', 2], ['candle magic', 19], ['_x35', 62], ['_x165', 61]],
   aim: [["Chiron's archery", 29], ['the _x148', 29], ["Daryl's crossbow", 98], ['pitching to Emmett', 50]],
   painting: [['painting sessions with Miffy', 30]],
   photography: [['photo spots', null], ['filling the film cartridge', 2]],
@@ -1163,7 +1217,7 @@ function gainSkill(a, units) {
   const k = skillOf(a); if (!k) return;
   S.skills = S.skills || {};
   const before = skillLvl(k);
-  S.skills[k] = (S.skills[k] || 0) + units / 6 * (a.train ? 0.5 : 1) * (k === 'music' ? phm('_x65') : 1) * (k === 'moonmagic' ? phm('_x64') : 1) * (k === 'creatures' ? phm('_x93') : 1) * (k === 'painting' ? phm('_x91') : 1) * (k === 'photography' ? phm('_x12') : 1) * (k === 'creatures' ? phm('_x90') : 1) * (k === 'reading' ? phm('_x62') : 1) * (k === 'moonmagic' ? phm('_x89') : 1) * (k === 'painting' ? phm('_x38') : 1) * (k === 'aim' && farDone('_x1') ? 1.1 : 1) * _x202(k) * (L && L.bwSkill === k ? 1.1 : 1);
+  S.skills[k] = (S.skills[k] || 0) + units / 6 * (a.train ? 0.5 : 1) * (k === 'music' ? phm('_x65') : 1) * (k === 'moonmagic' ? phm('_x64') : 1) * (k === 'creatures' ? phm('_x93') : 1) * (k === 'painting' ? phm('_x91') : 1) * (k === 'photography' ? phm('_x12') : 1) * (k === 'creatures' ? phm('_x90') : 1) * (k === 'reading' ? phm('_x62') : 1) * (k === 'moonmagic' ? phm('_x89') : 1) * (k === 'painting' ? phm('_x38') : 1) * (k === 'aim' && farDone('_x1') ? 1.1 : 1) * _x203(k) * (L && L.bwSkill === k ? 1.1 : 1);
   const after = skillLvl(k);
   dirty.stats = true;
   if (!S.flags.skillsIntro) {
@@ -1246,7 +1300,7 @@ const matExtra = k => () => `<span>${MATERIALS[k].icon} ${MATERIALS[k].name} on 
 def({ id: 'wander', zone: 0, icon: '🌼', name: 'Search the Meadow for Nyla', cost: 30, stats: { hop: .4, sniff: .4, smarts: .2 }, track: 'meadow',
   desc: 'Call her name across the clover, and check every spot she likes to nap.' });
 def({ id: 'dew', zone: 0, icon: '💧', name: 'Sip Morning Dew', cost: 5, stats: { hop: .6, grit: .4 },
-  visible: () => P('meadow') >= 2, limited: () => Math.floor(P('meadow') / 4) + (1 * ph('meadowDawn')) + (farDone('_x134') ? 2 : 0), effect: () => { L._x159 += 20; },
+  visible: () => P('meadow') >= 2, limited: () => Math.floor(P('meadow') / 4) + (1 * ph('meadowDawn')) + (farDone('_x134') ? 2 : 0), effect: () => { L._x160 += 20; },
   lockNote: 'Not yet. Dew turns up once the meadow is 4% searched.',
   desc: 'No time for breakfast. A sip of dew keeps you going, and each one adds ' + fmtDur(20) + ' of daylight.' });
 def({ id: 'bushes', gives: 'berries', zone: 0, icon: '🍓', name: 'Check the Berry Bushes', cost: 12, stats: { sniff: .7, smarts: .3 },
@@ -1272,7 +1326,7 @@ def({ id: 'weave', zone: 0, icon: '🧺', name: 'Weave a Bigger Basket with Haze
       story(`Hazel ties off the last reed. Your new basket holds ${capacity()} things, and it stays yours even when the day starts over.` + (S.basketTier === 1 ? ' She squints at something above your head: a frayed silver thread running from you up to the Moon. "Somebody\'s been pulling on that one," she says. "Good. It means it\'s still tied."' : ''), 'big');
     }
   },
-  _x159: () => matExtra('reeds')() + (nutNeed() ? `<span>Korok seeds: ${nutSeeds()} of ${nutNeed()} needed for this one</span>` : '') + `<span class="track"><span class="label">Bigger basket</span><span class="bar"><i style="width:${((S.proj.weave || 0) / weaveNeed() * 100).toFixed(1)}%;background:var(--honey)"></i></span><span class="num">${S.proj.weave || 0}/${weaveNeed()}</span></span>`,
+  _x160: () => matExtra('reeds')() + (nutNeed() ? `<span>Korok seeds: ${nutSeeds()} of ${nutNeed()} needed for this one</span>` : '') + `<span class="track"><span class="label">Bigger basket</span><span class="bar"><i style="width:${((S.proj.weave || 0) / weaveNeed() * 100).toFixed(1)}%;background:var(--honey)"></i></span><span class="num">${S.proj.weave || 0}/${weaveNeed()}</span></span>`,
   desc: 'Hazel is a Weaver: she sees the loose threads between things and stitches them back together. "Things that are mended with care," she says, "stay mended." So a bigger basket, a little each day, stays woven.' });
 def({ id: 'reeds', zone: 0, icon: '🌾', name: 'Cut Moon-Silvered Reeds', cost: 10, stats: { hop: .5, sniff: .5 },
   visible: () => P('meadow') >= 12 && (S.basketTier || 0) < BASKET_TIERS.length - 1, limited: () => 1 + Math.floor(P('meadow') / 30), effect: () => addMat('reeds', 1),
@@ -1283,7 +1337,7 @@ def({ id: 'bake', zone: 0, icon: '🧁', name: 'Bake Nyla\'s Favorite Pupcakes',
   desc: 'Grandpa Tortoise\'s recipe. Two berries make one. Nyla has never once said no to one, though she always accepts it like a lady.' });
 def({ id: 'footbridge', zone: 0, icon: '🔨', name: 'Build a Footbridge', cost: 30, stats: { grit: .6, smarts: .4 },
   project: 'footbridge', visible: () => !!S.reached[1] && !S.flags.footbridge,
-  can: needMat('driftwood'), effect: () => addMat('driftwood', -1), _x159: matExtra('driftwood'),
+  can: needMat('driftwood'), effect: () => addMat('driftwood', -1), _x160: matExtra('driftwood'),
   desc: 'The brook is slowing you down. Each plank takes a piece of moonlit driftwood, and the planks you lay stay laid, even when the day starts over.' });
 def({ id: 'driftwood', zone: 0, icon: '🪵', name: 'Gather Moonlit Driftwood', cost: 10, stats: { sniff: .5, grit: .5 },
   visible: () => !!S.reached[1] && !S.flags.footbridge, limited: () => 1 + Math.floor(P('meadow') / 30), effect: () => addMat('driftwood', 1),
@@ -1324,7 +1378,7 @@ const trainHint = st => {
 def({ id: 'woods', zone: 1, icon: '🌲', name: 'Search the Woods', cost: 35, stats: { sniff: .4, hop: .3, grit: .3 }, track: 'woods',
   desc: 'Pine needles, moss, and a hundred places a dog could hide. Keep calling.' });
 def({ id: 'glowcaps', zone: 1, icon: '🍄', name: 'Gather Glowcaps', cost: 10, stats: { sniff: .5, smarts: .5 },
-  visible: () => P('woods') >= 3, limited: () => Math.floor(P('woods') / 4), effect: () => { L._x159 += 25; },
+  visible: () => P('woods') >= 3, limited: () => Math.floor(P('woods') / 4), effect: () => { L._x160 += 25; },
   lockNote: 'Not yet. Glowcaps turn up once the woods are 4% searched.',
   desc: 'More light means more time to look. Each glowing mushroom holds off dusk for ' + fmtDur(25) + '.' });
 def({ id: 'logs', gives: 'acorns', zone: 1, icon: '🌰', name: 'Rummage Hollow Logs', cost: 15, stats: { grit: .5, sniff: .5 },
@@ -1377,7 +1431,7 @@ def({ id: 'petals', gives: 'petals', zone: 2, icon: '🌸', name: 'Pick Moonpeta
   desc: 'Silver flowers that only open in the moss here. Every hedge witch wants some.' });
 def({ id: 'moonwater', zone: 2, icon: '🫙', name: 'Make Moon Water', cost: 20, stats: { smarts: .6, grit: .4 },
   visible: () => P('glade') >= 15, can: () => (inv().petals < 2 ? 'Needs 2 moonpetals' : null),
-  effect: () => { inv().petals -= 2; L._x159 += Math.round((Math.round(30 + 40 * moonLight()) + (10 * ph('gladeFull')) + (10 * ph('_x87')) + (10 * ph('_x40')) + (10 * ph('_x111')) + (farDone('_x4') ? 20 : 0)) * (S.signs._x138 ? 1.25 : 1)); },
+  effect: () => { inv().petals -= 2; L._x160 += Math.round((Math.round(30 + 40 * moonLight()) + (10 * ph('gladeFull')) + (10 * ph('_x87')) + (10 * ph('_x40')) + (10 * ph('_x111')) + (farDone('_x4') ? 20 : 0)) * (S.signs._x138 ? 1.25 : 1)); },
   desc: 'Spring water and two moonpetals in a jar, left where last night\'s moonlight fell. Adds ' + fmtDur(30) + ' to ' + fmtDur(70) + ' of daylight. The fuller the moon, the stronger it is.' });
 def({ id: 'spelljar', zone: 2, icon: '🫙', name: 'Fill a Moonlit Spell Jar', cost: 25, stats: { smarts: .5, charm: .5 },
   visible: () => P('glade') >= 30,
@@ -1514,15 +1568,15 @@ function spentForGood(a) {
   if (a.id === 'film') return !!S.flags.film;
   if (a.id === 'reachbook') return !!(L && L.inv.storybook);
   if (a.id === '_x146') return !!S.flags._x146;
-  if (a.id === '_x147') return !!S.flags._x178;
+  if (a.id === '_x147') return !!S.flags._x179;
   if (a.id === '_x120') return !!S.flags._x120;
   if (a.id === '_x16') return !!S.flags._x54;
   if (a.id === '_x30') return !!S.flags._x132;
-  if (a.id === '_x29') return !!S.flags._x180;
-  if (a.id === '_x28') return _x237.every(([k]) => tested(k));
+  if (a.id === '_x29') return !!S.flags._x181;
+  if (a.id === '_x28') return _x238.every(([k]) => tested(k));
   if (a.id === 'weave') return (S.basketTier || 0) >= BASKET_TIERS.length - 1;
-  if (a.id.startsWith('_x167')) return _x241(a.id.slice(4));
-  if (a.id.startsWith('_x189')) return _x240(a.id.slice(3)) >= 2;
+  if (a.id.startsWith('_x168')) return _x242(a.id.slice(4));
+  if (a.id.startsWith('_x190')) return _x241(a.id.slice(3)) >= 2;
   return false;
 }
 const sweepSpent = () => { for (const id of new Set(S.queue.map(e => e.id))) if (spentForGood(A[id])) clearSpent(id); };
@@ -1535,7 +1589,7 @@ function clearSpent(id) {
   dirty.plan = true; predDirty = true; saveSoon();
 }
 function listJoin(a) { return a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1]; }
-const visible = a => !a.pro === !inPrologue() && actOf(a) <= S.act && zoneOpen(a.zone) && _x225(a) && (!a.visible || a.visible());
+const visible = a => !a.pro === !inPrologue() && actOf(a) <= S.act && zoneOpen(a.zone) && _x226(a) && (!a.visible || a.visible());
 
 const runnable = a => visible(a) || (!!a.planOnly && a.planOnly());
 
@@ -1567,7 +1621,7 @@ function capWhy(a) {
   if (m == null || m <= 0) return null;
   return planTotal(a.id) >= m ? `All ${m} planned (the most in a day)` : null;
 }
-const bearAvail = () => L.bear && !L.bearAsleep && L.bearStam > 0 && !_x244() && !bwAway();
+const bearAvail = () => L.bear && !L.bearAsleep && L.bearStam > 0 && !_x245() && !bwAway();
 const canBear = a => S.bear.unlocked && !a.nobear;
 function goodState(a) {
   const g = a.good, total = g.total(), checked = Math.min(S.checked[g.key], total);
@@ -1681,60 +1735,6 @@ function stickerBookHtml() {
 function openStickerBook() { showModal('The Sticker Book', stickerBookHtml(), [['Close', null]]); saveSoon(); }
 
 for (const p of RIVALS) STICKERS.push({ id: 'rv_' + p.names.replace(/\W+/g, ''), page: 'Moonlit Tandem', icon: p.st[0], name: p.st[1], how: `Win a tandem battle against ${p.names}.`, caption: p.win, kind: 'plan', test: () => !!(stk().rivals || {})[p.names] });
-const _x233 = [];
-const _x232 = [];
-const _x234 = () => false;
-const candleKey = () => "";
-const candleLen = () => 0;
-const candleText = () => "";
-const candleMult = s => 1;
-const candleTalent = () => 1;
-const candleMoon = () => 1;
-const candleCost = a => 1;
-const _x238 = {};
-const _x241 = () => false;
-const _x240 = () => 0;
-const _x239 = a => 1;
-const _x242 = () => false;
-const fame = () => 0;
-const _x237 = [];
-const tested = () => false;
-const _x245 = () => false;
-const _x246 = () => 0;
-const loreTier = () => false;
-const _x244 = () => false;
-const fogMult = () => 1;
-const supplies = () => 0;
-const _x243 = () => {};
-const _x247 = {};
-const _x248 = () => "";
-const weather = () => "";
-const _x196 = () => false;
-const _x249 = a => 1;
-const _x250 = () => "";
-const focusOn = () => false;
-const focusSet = () => [];
-const focusMult = s => 1;
-const focusCost = a => 1;
-const _x230 = {};
-const _x231 = () => false;
-const CROPS = {};
-const farm = () => ({ rows: [] });
-const _x251 = () => [];
-const _x252 = () => "";
-const _x194 = () => {};
-const _x200 = a => 1;
-const _x199 = () => {};
-const _x195 = () => {};
-const _x197 = () => "";
-const _x198 = () => {};
-const _x256 = () => false;
-const _x201 = () => null;
-const _x202 = () => 1;
-const FELLOW_DEFS = [];
-const _x260 = [];
-const RIVALS = [];
-const _x203 = () => {};
 
 let PRED = null;
 function story(text, kind = 'story') {
@@ -1745,12 +1745,12 @@ function story(text, kind = 'story') {
   dirty.journal = true;
 }
 function bearSays(text) { story('🐻 ' + text, 'bearline'); }
-function findSign(id, text, _x158) {
+function findSign(id, text, _x159) {
   if (S.signs[id]) return;
 
   S.signs[id] = true;
   dirty.signs = true;
-  if (_x158) return;
+  if (_x159) return;
   story(text, 'big');
   const g = SIGNS[id];
   keepPop(`Constellation: ${g.glyph} ${g.name}`, text, g.bonus || STATS[g.stat].name + ' grows 15% faster');
@@ -1765,19 +1765,19 @@ const SIGN_STARS = {
   ] },
 };
 const starsOf = sign => (S.stars && S.stars[sign]) || [];
-function addStar(sign, key, _x158) {
+function addStar(sign, key, _x159) {
   if (PRED) return;
   S.stars = S.stars || {};
   const got = S.stars[sign] = starsOf(sign).slice(), def = SIGN_STARS[sign];
   if (got.includes(key)) return;
   got.push(key);
-  if (!_x158) {
+  if (!_x159) {
     markSeen('s:' + sign + key);
     { const st = def.stars.find(x => x[0] === key); story('⭐ ' + auroraText(st[2], st[1] != null && st[1] > BRIAR_REVEAL), 'big'); }
     if (got.length < def.stars.length) notice(`You found a star of ${SIGNS[sign].glyph} ${SIGNS[sign].name}: ${got.length} of ${def.stars.length}.`, 'moon');
   }
   dirty.signs = true;
-  if (got.length >= def.stars.length) findSign(sign, def.rise, _x158);
+  if (got.length >= def.stars.length) findSign(sign, def.rise, _x159);
 }
 
 function completeSign(sign) { for (const [key] of SIGN_STARS[sign].stars) addStar(sign, key, true); findSign(sign, SIGN_STARS[sign].rise); }
@@ -1786,7 +1786,7 @@ function syncStars() {
   for (const [sign, def] of Object.entries(SIGN_STARS)) {
     if (S.signs[sign]) { for (const [key] of def.stars) if (!starsOf(sign).includes(key)) addStar(sign, key, true); continue; }
     for (const [key, at, , trk] of def.stars) {
-      const earned = at != null ? P(trk || key) >= at : key === '_x188' ? !!S.flags._x234 : key === '_x53' ? !!S.flags._x53 : false;
+      const earned = at != null ? P(trk || key) >= at : key === '_x189' ? !!S.flags._x235 : key === '_x53' ? !!S.flags._x53 : false;
       if (earned && !starsOf(sign).includes(key)) addStar(sign, key, true);
     }
   }
@@ -1796,12 +1796,12 @@ const KEEP_MILESTONES = Object.assign({ owl50: "Owl's wisdom", tortoise100: "Gra
   Object.fromEntries(FAIRIES.map(([at, , nm]) => ['fairies' + at, 'Friends with ' + nm])));
 
 const GLOW_RE = /\bby his ear\b|\bthe air by\b|light on his shoulder|can't see you/;
-const herself = () => !!(S && S.flags && S.flags._x161);
+const herself = () => !!(S && S.flags && S.flags._x162);
 const glowGone = (text, foundBefore) => herself() && typeof text === 'string' && GLOW_RE.test(text) && !foundBefore;
 const endDid = (id, bear) => { const e = S.endAt && S.endAt[bear ? 'bear' : 'did']; return e ? e[id] || 0 : bear ? bearDid(id) : did(id); };
-const heldBear = text => !!(S && S.flags && S.flags._x33) && _x245() && /\bBear\b/.test(typeof text === 'function' ? text() : text);
+const heldBear = text => !!(S && S.flags && S.flags._x33) && _x246() && /\bBear\b/.test(typeof text === 'function' ? text() : text);
 function releaseHeldLore() {
-  if (PRED || _x245() || !(S.heldLore || []).length) return;
+  if (PRED || _x246() || !(S.heldLore || []).length) return;
   for (const [id, at] of S.heldLore) {
     const m = (MILESTONES[id] || []).find(x => x[0] === at), key = id + at;
     if (m && !S.seen[key] && P(id) >= at) { S.seen[key] = true; markSeen(key); story(auroraText(m[1], at > BRIAR_REVEAL)); }
@@ -1829,11 +1829,11 @@ function train(a, mins, withBear) {
   gainSkill(a, mins * (typeof b0 === 'number' && pb0 > 0 ? b0 / pb0 : 1));
   const bwo = withBear ? bwOps(a) : null, half = bwHas(bwo, 'half') ? 0.5 : 1;
   for (const [s, w] of Object.entries(a.stats)) {
-    const g = 2 * w * mins * expMult(s) * (a.travel && _x231('journey') ? 1.5 : 1) * half;
+    const g = 2 * w * mins * expMult(s) * (a.travel && _x232('journey') ? 1.5 : 1) * half;
     L.stat[s] += g; S.talent[s] += g * r * (farDone('_x83') && skillOf(a) === 'science' ? 1.1 : 1);
   }
   if (withBear) {
-    const t = BEAR_TAGS[a.bear && a.bear.tag || '_x170'];
+    const t = BEAR_TAGS[a.bear && a.bear.tag || '_x171'];
     const bg = 1 + 0.1 * ph('_x43'), hg = k => (k === 'heart' ? (1 + 0.1 * ph('_x113')) * (1 + 0.1 * ph('_x61')) : k === 'strength' && farDone('_x50') ? 1.15 : k === 'bravery' ? 1 + 0.1 * ph('_x112') : 1);
     S.bear.skill[t.skill] += 2 * mins * bg * hg(t.skill);
     for (const k of BEAR_KEYS) if (k !== t.skill) S.bear.skill[k] += 0.5 * mins * bg * hg(k);
@@ -1895,7 +1895,7 @@ function complete(a, e) {
   if (a.travel && L.shoutReady) L.shoutReady = false;
   if (withBear) { S.bearDone = S.bearDone || {}; S.bearDone[a.id] = (S.bearDone[a.id] || 0) + 1; }
   if (withBear && !L.knacked[a.id]) {
-    const k = knack(a.id), t = BEAR_TAGS[a.bear && a.bear.tag || '_x170'], w = bwOf(a);
+    const k = knack(a.id), t = BEAR_TAGS[a.bear && a.bear.tag || '_x171'], w = bwOf(a);
     if (k < 5 && bearLvl(t.skill) * (1 + 0.1 * ph('_x55')) >= k * 4) {
       S.bear.knack[a.id] = k + 1; L.knacked[a.id] = true;
       if (!PRED && w) sfx('hmph', !!w.joke && k < 2);
@@ -1906,11 +1906,11 @@ function complete(a, e) {
       else if (!PRED && !w && k === 0) bearSays(`Bear has a knack for "${a.name}" now. It gets better each day you do it together.`);
     }
   }
-  const bw = withBear ? bwOps(a) : _x201(a);
+  const bw = withBear ? bwOps(a) : _x202(a);
   if (bwHas(bw, 'secondHint') && L.starSense && !L.starSense2) { L.starSense = false; L.starSense2 = true; }
   if (L.bwFree && L.bwFree[a.id]) delete L.bwFree[a.id];
   if (a.zone === 45 && !a.travel && L.bwFogFree && a.id !== 'doors') L.bwFogFree = false;
-  if (a.mystery && S.mastery[a.id] === a.mystery[0]) { story((S.flags._x162 ? '🔎 Mystery solved: ' : '🎲 Natural 20! Mystery solved: ') + a.mystery[2], 'big'); if (!PRED) { sfx('dice', !S.flags._x162); S.flags._x162 = true; } }
+  if (a.mystery && S.mastery[a.id] === a.mystery[0]) { story((S.flags._x163 ? '🔎 Mystery solved: ' : '🎲 Natural 20! Mystery solved: ') + a.mystery[2], 'big'); if (!PRED) { sfx('dice', !S.flags._x163); S.flags._x163 = true; } }
   if (mLvl(a.id) > mBefore && mLvl(a.id) % 5 === 0) story(`You've done "${a.name}" so many times you could do it in your sleep. Mastery ${mLvl(a.id)}.`);
   { const g0 = 100 * (1 + wl(a) / 20);
     if (a.track) {
@@ -1933,7 +1933,7 @@ function complete(a, e) {
     if (L.bwTwice && L.bwTwice[a.project]) { n++; delete L.bwTwice[a.project]; }
     projAdd(a.project, n);
   }
-  _x199(a); _x198(a);
+  _x200(a); _x199(a);
   if (a.travel && L.inv.dust > 0) L.inv.dust--;
   if (a.food && !L.fed) { if (L.inv.lembread > 0) { L.inv.lembread--; L.fed = true; } else L.inv.seedcake -= a.food; }
   if (a.once) { S.flags['far_' + a.id] = true; }
@@ -1971,7 +1971,7 @@ function complete(a, e) {
 function step(mins) {
   let guard = 500;
   while (mins > 1e-9 && guard-- > 0) {
-    _x243();
+    _x244();
     bwErrandTick();
     if (L.bwErrand) mins = Math.min(mins, Math.max(1e-6, L.bwErrand.at - L.time));
     const left = dayLen() - L.time;
@@ -2024,11 +2024,11 @@ const MOON_MUSINGS = [
   [0, "You're the only one who remembers. That's lonely. It won't always be."],
 ];
 function moonHint() {
-  if (S.flags._x161) return;
+  if (S.flags._x162) return;
   let h = MOON_HINTS.find(([cond]) => { try { return cond(); } catch (e) { return false; } });
   if (!h || (h[1] === S.lastHint && S.loop - S.lastHintLoop < 5)) {
 
-    const mine = MOON_MUSINGS.filter(([a]) => a === S.act).map(([, t]) => t).filter(t => !(_x245() && /\bBear\b/.test(t)));
+    const mine = MOON_MUSINGS.filter(([a]) => a === S.act).map(([, t]) => t).filter(t => !(_x246() && /\bBear\b/.test(t)));
     if (!mine.length || S.loop % 3) return;
     h = [null, mine[Math.floor(S.loop / 3) % mine.length]];
   }
@@ -2044,7 +2044,7 @@ function afterDawn() {}
 function endDay(reason) {
   if (L.bwErrand && L.bwErrand.bar) { L.time = Math.max(L.time, L.bwErrand.at); bwErrandTick(); }
   if (PRED) { PRED.end = reason; return; }
-  if (_x218()) {
+  if (_x219()) {
     checkStickers(true);
     S.books[S.away.id].day = (S.books[S.away.id].day || 0) + 1;
     if (reason !== 'restart') story(`📖 The day in ${SIDES[S.away.id].name} ends, and starts again from its own dawn.`, 'loop');
@@ -2061,10 +2061,10 @@ function endDay(reason) {
   }
   const left = fmtDur(dayLen() - L.time);
   const nothing = reason === 'done' && L.time < 1;
-  if (reason === 'moonrise') sfx('_x173');
+  if (reason === 'moonrise') sfx('_x174');
   if (reason === 'restart') story(dayLabel() + ': you went to bed early, with ' + left + ' of daylight left.' + (changes.length ? ' ' + changes.join(', ') + '.' : ''), 'loop');
   else if (reason === 'act') {  }
-  else if (!nothing) story(dayLabel() + (reason === 'moonrise' ? (S.flags._x161 ? ': the Moon rose and stayed up. A whole night, and then a new morning.' : ': the Moon tried to rise, and the day folded back to dawn.') : reason === 'asleep' ? ': you dozed off with ' + left + ' of daylight left, after the wrong cup.' : reason === 'rule' ? ': you broke a treaty rule and went straight to bed, with ' + left + ' of daylight left.' : ': plan finished with ' + left + ' of daylight left, so you curled up for a nap.') + (changes.length ? ' ' + changes.join(', ') + '.' : (S.flags._x161 ? '' : ' You wake at dawn, same as always.')), 'loop');
+  else if (!nothing) story(dayLabel() + (reason === 'moonrise' ? (S.flags._x162 ? ': the Moon rose and stayed up. A whole night, and then a new morning.' : ': the Moon tried to rise, and the day folded back to dawn.') : reason === 'asleep' ? ': you dozed off with ' + left + ' of daylight left, after the wrong cup.' : reason === 'rule' ? ': you broke a treaty rule and went straight to bed, with ' + left + ' of daylight left.' : ': plan finished with ' + left + ' of daylight left, so you curled up for a nap.') + (changes.length ? ' ' + changes.join(', ') + '.' : (S.flags._x162 ? '' : ' You wake at dawn, same as always.')), 'loop');
   const firstNight = !nothing && reason !== 'act' && !S.flags.firstMoonrise;
   if (firstNight) S.flags.firstMoonrise = true;
   if (!nothing && reason !== 'act' && !firstNight) {
@@ -2077,12 +2077,12 @@ function endDay(reason) {
   }
   S.loop++;
   stickerDawn();
-  _x194();
   _x195();
+  _x196();
   releaseHeldLore();
   afterDawn();
   if (focusOn() && S.focus) { S.focusDays = S.focusDays || {}; for (const k of focusSet()) S.focusDays[k] = (S.focusDays[k] || 0) + 1; }
-  if (_x245() && _x246() > 1) story('🐻 The doormat is empty again. Nyla waits by the door, then comes along when you ask.', 'loop');
+  if (_x246() && _x247() > 1) story('🐻 The doormat is empty again. Nyla waits by the door, then comes along when you ask.', 'loop');
   sweepSpent();
   L = freshLoop();
   L.begun = (reason === 'moonrise' || reason === 'asleep' || reason === 'rule') && !S.opts.pauseDay;
@@ -2340,7 +2340,7 @@ const UNLOCKS = [
 const UNLOCK_TITLES = {
   restart: 'Going to bed early',
   signs: 'Constellations',
-  photowall: 'The photo _x172',
+  photowall: 'The photo _x173',
   predictor: 'The seeing stone',
   talent: 'Talent',
   amounts: 'Adding more at once',
@@ -2397,8 +2397,8 @@ function applyUnlocks() {
   $('bagPanel').hidden = !(U('basket') || (inPrologue() && Object.values(L.inv).some(v => v > 0)));
   $('signPanel').hidden = !U('signs');
   $('revisitBar').hidden = !S.revisit;
-  $('bookBar').hidden = !_x218();
-  if (_x218()) $('bookBarText').textContent = `📖 ${SIDES[S.away.id].name} · its own day, at 1× · the day at home waits and the Moon keeps your moonlight` + (_x220(S.away.id) ? ' · finished: only lore, stickers and photos are left' : '');
+  $('bookBar').hidden = !_x219();
+  if (_x219()) $('bookBarText').textContent = `📖 ${SIDES[S.away.id].name} · its own day, at 1× · the day at home waits and the Moon keeps your moonlight` + (_x221(S.away.id) ? ' · finished: only lore, stickers and photos are left' : '');
   $('revisitBtn').hidden = !!S.revisit || inPrologue();
   $('burrowPanel').hidden = !(Object.keys(S.stickers || {}).length || U('_x46') || U('photowall') || U('_x25') || U('candles') || U('outfits') || U('painting'));
 }
@@ -2412,14 +2412,14 @@ function sideZones(k) { return ZONES.map((z, i) => i).filter(i => ZONES[i].side 
 const groupOfZone = z => (ZONES[z].side ? 's:' + ZONES[z].side : 'a:' + ZONES[z].act);
 const zonesOfGroup = g => (g.startsWith('s:') ? sideZones(g.slice(2)) : actZones(+g.slice(2))).filter(z => S.reached[z]);
 function navGroups() {
-  if (_x218()) { const k = S.away.id; return zonesOfGroup('s:' + k).length ? [['s:' + k, SIDES[k].name]] : []; }
+  if (_x219()) { const k = S.away.id; return zonesOfGroup('s:' + k).length ? [['s:' + k, SIDES[k].name]] : []; }
   const out = [];
   ACTS.forEach((act, n) => { if (n <= S.act && zonesOfGroup('a:' + n).length) out.push(['a:' + n, act.name]); });
-  for (const [k, side] of Object.entries(SIDES)) if (!_x214[k] && side.open() && zonesOfGroup('s:' + k).length) out.push(['s:' + k, side.name + ' (side story)']);
+  for (const [k, side] of Object.entries(SIDES)) if (!_x215[k] && side.open() && zonesOfGroup('s:' + k).length) out.push(['s:' + k, side.name + ' (side story)']);
   return out;
 }
 function renderTabs() {
-  if (!S.reached[viewZone] || ZONES[viewZone].act > S.act || !zoneOpen(viewZone) || (_x218() ? _x219(viewZone) !== S.away.id : !!_x219(viewZone))) viewZone = L.zone;
+  if (!S.reached[viewZone] || ZONES[viewZone].act > S.act || !zoneOpen(viewZone) || (_x219() ? _x220(viewZone) !== S.away.id : !!_x220(viewZone))) viewZone = L.zone;
   const sig = JSON.stringify(S.reached) + viewZone + L.zone + S.act + (S.away ? S.away.id : '');
   if (sig === tabsSig) return;
   tabsSig = sig;
@@ -2432,7 +2432,7 @@ function renderTabs() {
     <span class="place"><b>${esc(ZONES[viewZone].name)}</b> <span class="when">${idx + 1} of ${zs.length}</span></span>
     <button class="btn nav-arrow" data-nav="1" aria-label="Next place"${zs.length < 2 ? ' disabled' : ''}>▶</button></div></div>`;
   $('tabs').hidden = inPrologue() || (groups.length < 2 && zs.length < 2);
-  $('zoneBlurb').textContent = inPrologue() ? 'Your burrow at the edge of Clover Meadow. It\'s late, and the Moon is pale and thin tonight.' : ZONES[viewZone].blurb + (_x196(viewZone) && _x196(L.zone) && 0 >= 15 ? ` Today: ${_x247[weather()]} ${weather()}.` : '');
+  $('zoneBlurb').textContent = inPrologue() ? 'Your burrow at the edge of Clover Meadow. It\'s late, and the Moon is pale and thin tonight.' : ZONES[viewZone].blurb + (_x197(viewZone) && _x197(L.zone) && 0 >= 15 ? ` Today: ${_x248[weather()]} ${weather()}.` : '');
   $('here').textContent = 'Bunny is in ' + ZONES[L.zone].name;
   $('actName').textContent = ACTS[S.act].name;
 }
@@ -2441,7 +2441,7 @@ function chips(a) {
 }
 
 const isHiddenAct = id => !!(S.hiddenActs && S.hiddenActs[id]);
-function visibleHere() { return ORDER.filter(id => (A[id].zone === viewZone || (A[id].zones && A[id].zones.includes(viewZone)) || (!_x218() && A[id].anyZone && _x219(A[id].zone) && A[id].zone !== viewZone)) && visible(A[id]) && (S.opts.showHidden || !isHiddenAct(id))); }
+function visibleHere() { return ORDER.filter(id => (A[id].zone === viewZone || (A[id].zones && A[id].zones.includes(viewZone)) || (!_x219() && A[id].anyZone && _x220(A[id].zone) && A[id].zone !== viewZone)) && visible(A[id]) && (S.opts.showHidden || !isHiddenAct(id))); }
 const hiddenHere = () => ORDER.filter(id => A[id].zone === viewZone && visible(A[id]) && isHiddenAct(id)).length;
 
 const hiddenWithLore = () => Object.keys(S.hiddenActs || {}).filter(id => S.hiddenActs[id] && A[id] && visible(A[id]) && loreFor(A[id]).length > 0 && !loreComplete(A[id]));
@@ -2455,10 +2455,10 @@ const ACTION_LORE = {
   reachbook: [[1, "One good hop, and your fingertips just catch the spine."], [2, "You put it back on the top shelf out of habit, and have to hop for it all over again."]],
   readwin: [[1, "You've read this story a hundred times. It still gets you at the same part."], [2, "You read the last line of the chapter twice, because you want it to last."]],
   light: [[1, "You'll remember that sound for the rest of your life: like a tiny bell."]],
-  wander: [[1, "You call her name across the clover. The meadow is very quiet without her."], [15, "You know all her napping spots by heart: the sunny rock, the dip in the clover, the shade under Hazel's stall."], [60, "These days Grandpa Tortoise calls \"Morning\" as you hop past. It takes him a while, but he means it."]],
+  wander: [[1, "You call her name across the clover. The meadow is very quiet without her."]],
   dew: [[1, "Cold and sweet, and it wakes you right up."], [20, "You know which clover leaves hold the fattest drops. The ones by the fence, always."], [60, "You and the morning dew have an understanding now. It waits for you."]],
   bushes: [[1, "Sour. Very sour. You make a face, and keep going."], [15, "You could find the sweet bushes in the dark. Nyla taught you which ones, years ago, by sitting politely beside them."], [50, "A robin has started following you from bush to bush, hoping you'll drop one."]],
-  tortoise: [[1, "He blinks at you. He smiles. Eventually, he says good morning."], [10, "You've learned to ask your question, then sit down. The answer arrives on its own schedule."], [30, "He saves you the warm side of his rock now."]],
+  tortoise: [[1, "He blinks at you. He smiles. Eventually, he says good morning."]],
   hedgehog: [[1, "Hazel counts your berries twice, then gives you one back. \"For the walk.\""], [10, "Hazel has your hamper packed before you ask."], [30, "Hazel always stitches something on the corner of the blanket while you wait: a bunny, a bear, and a very polite dog."]],
   weave: [[1, "Under, over, under. Hazel's paws move faster than you can follow."], [8, "Hazel lets you hold the reeds while she weaves. She says it helps. You suspect it doesn't."], [20, "\"You've got the knack,\" Hazel says, and lets you weave a whole row yourself."]],
   reeds: [[1, "Only a few reeds catch the moonlight. You learn to spot the silver ones first."], [10, "You cut them close to the water, the way Hazel showed you, so the brook doesn't mind."], [30, "The kingfisher by the brook has stopped scolding you. You're a regular."]],
@@ -2466,23 +2466,23 @@ const ACTION_LORE = {
   footbridge: [[1, "The first plank goes down crooked. You fix it. The second goes down straight."], [20, "Frog and Toad come by to watch you work. Toad says the hammering is too loud. Frog says it's wonderful."], [45, "You know every plank by its creak."]],
   driftwood: [[1, "Silver where the moonlight touched it, and still a little warm."], [15, "The brook leaves the driftwood in the same eddy every morning, as if it's saving it for you."], [40, "You've started saying good morning to the brook. It's only polite."]],
   brook: [[1, "The stepping stones are slippery. You make it across with only one wet foot."], [20, "You hop the stones without looking down: left, right, right, left, the little flat one."], [60, "Frog cheers every time you cross. Toad pretends not to."]],
-  woods: [[1, "Pine needles, moss, and your own voice calling her name, coming back to you from the trees."], [15, "You know which trees creak and which ones sigh."], [50, "A family of squirrels has decided you're harmless. They've stopped hiding their acorns when you pass. Mostly."]],
+  woods: [[1, "Pine needles, moss, and your own voice calling her name, coming back to you from the trees."]],
   glowcaps: [[1, "They glow brighter when you hum to them. You're almost sure of it."], [15, "You leave the smallest glowcaps to grow. They'll be small again tomorrow, but it feels right."], [40, "You know the glowcap patches better than the fireflies do."]],
   logs: [[1, "Empty. Then an acorn. Then a very surprised beetle."], [15, "Someone leaves the acorns at the front of the logs now, where you can reach them."], [50, "You check the logs in the same order every morning. The Junimos have noticed, and stack the acorns in a little pyramid."]],
-  owl: [[1, "\"An acorn. Very good. Sit. Listen.\" Owl clears his throat for some time."], [10, "Owl's lessons are long, but every one ends with something useful. Usually."], [30, "Owl has started calling you his best student. He has no other students."]],
-  trail: [[1, "Nose to the ground. You've never been much of a sniffer, but you've never had a reason like this."], [10, "You'd know her pawprint anywhere: small, neat, and always going somewhere on purpose."], [30, "You walk her trail the way you'd walk a path you've known all your life."]],
+  owl: [[1, "\"An acorn. Very good. Sit. Listen.\" Owl clears his throat for some time."]],
+  trail: [[1, "Nose to the ground. You've never been much of a sniffer, but you've never had a reason like this."]],
   knothole: [[1, "Faith, trust, and a little fairy dust. You shrink with a pop."], [15, "The pop is gentler now. The knothole knows you."], [40, "Fairies line up to watch you shrink. You've become the morning show."]],
   coax: [[1, "One pupcake, offered with both paws. She accepts it like a lady."], [10, "She hears the pupcake tin from across the woods now, and comes trotting: very dignified, very fast."], [40, "Some mornings she's waiting at the edge of the ferns before you even call."]],
   bridge: [[1, "Slippery. Wobbly. You cross on all fours and don't look down."], [15, "You know exactly where the moss is slick."], [50, "You cross without slowing down. A chipmunk on the far side applauds."]],
-  glade: [[1, "Toadstool houses, acorn-cap lanterns, and tiny doors everywhere you look."], [15, "You know which doors are for knocking and which are for whispering."], [40, "A fairy child asks if you're a giant. You tell her you're a bunny. She doesn't believe you."]],
-  fairies: [[1, "Tinker Bell is fixing a kettle with a spoon. It works better than it did before."], [15, "The fairies set you a place at their table now. It's a thimble. You love it."], [40, "Iridessa says you have a little light-talent in you. You think it's just the moonlight. She says that's the same thing."]],
-  briar: [[1, "The godmothers argue about whether you take marshmallows. You do."], [10, "Briar Rose sings to the birds while she pours. The birds sing back. You try. They're kind about it."], [30, "She keeps a mug just for you. It has a crescent moon on it."]],
+  glade: [[1, "Toadstool houses, acorn-cap lanterns, and tiny doors everywhere you look."]],
+  fairies: [[1, "Tinker Bell is fixing a kettle with a spoon. It works better than it did before."]],
+  briar: [[1, "The godmothers argue about whether you take marshmallows. You do."]],
   dust: [[1, "A pinch of dust, a sneeze, and you're floating."], [15, "You've learned not to sneeze. It took a while."], [40, "You fly the next stretch like you were born with wings."]],
   petals: [[1, "Silver and soft, and they smell faintly of rain."], [15, "You only pick the ones that are fully open. The others need another night."], [40, "The moss here is softest wherever you walk. The fairies say it likes you."]],
   moonwater: [[1, "The water turns faintly silver in the jar. You hold your breath while it does."], [10, "You can tell how full last night's moon was by how the water glows."], [30, "Your moon water has a little shimmer the fairies' doesn't. They're politely jealous."]],
   spelljar: [[1, "A moonpetal, a berry, and a ribbon tied in a bow. It hums when you seal it."], [10, "You've started tying the ribbons in different colors. It doesn't change the magic. It makes you happy."], [30, "Briar Rose asks for one for her windowsill. You make her two."]],
   gladeBack: [[1, "Full size again, with a little pop and a lot of glitter in your fur."], [20, "You come out of the knothole without stumbling now. Mostly."]],
-  hollow: [[1, "Wildflowers up to your ears, and the hum of a thousand bees."], [15, "You can find Bear's den by the smell of woodsmoke alone."], [40, "The bees have stopped buzzing at you. You're part of the scenery now."]],
+  hollow: [[1, "Wildflowers up to your ears, and the hum of a thousand bees."]],
   honey: [[1, "You ask nicely. A bee considers you, then shares."], [15, "The hives know your voice. They start humming before you're close."], [40, "One bee follows you halfway home every day, just to see where you go."]],
 };
 for (const t of TRAINING_STEPS) ACTION_LORE[t.id] = t.lore;
@@ -2505,15 +2505,74 @@ const BEAR_NONE = new Set([]);
 for (const [id, w] of Object.entries(BEAR_WAYS)) if (w.st) STICKERS.push({ id: 'bw_' + id, page: "Bear's Ways", icon: w.st[0], name: w.st[1], how: `Try "${A[id] ? A[id].name : id}" with Bear.`, caption: w.n + '.', kind: 'along', test: () => knack(id) >= 1 });
 for (const [id, w] of Object.entries(BEAR_WAYS)) {
   const ls = (ACTION_LORE_BEAR[id] || []).filter(([k]) => k !== 1);
-  ACTION_LORE_BEAR[id] = [[1, w.after ? () => (S.flags._x161 ? w.after : w.line) : w.line]].concat(ls);
+  ACTION_LORE_BEAR[id] = [[1, w.after ? () => (S.flags._x162 ? w.after : w.line) : w.line]].concat(ls);
 }
 
-const COND_LORE = {};
+const COND_LORE = {
+  wander: [
+    {"if": {"sniff": 8}, "text": "Your nose finds all her napping spots: the sunny rock, the dip in the clover, the shade under Hazel's stall.", "how": "Search the Meadow for Nyla with Sniff 8+"},
+    {"if": {"after": "tortoise"}, "text": "Grandpa Tortoise calls \"Morning\" after you as you hop off. It takes him a while. It reaches you halfway across the meadow.", "how": "Search the Meadow right after asking Grandpa Tortoise"},
+  ],
+  tortoise: [
+    {"if": {"smarts": 5}, "text": "You ask your question, then sit down. The answer arrives on its own schedule, and it's a good one.", "how": "Ask Grandpa Tortoise with Smarts 5+"},
+    {"if": {"moon": "full"}, "text": "On a full-moon day, Grandpa Tortoise gives you the warm side of his rock, and says he saw the Moon this round once, when he was young. Yesterday, he says. Or the day before. It's hard to tell, at his age.", "how": "Ask Grandpa Tortoise on a full-moon day"},
+  ],
+  woods: [
+    {"if": {"hop": 7}, "text": "You hop the roots without looking down. You know which trees creak and which ones sigh.", "how": "Search the Woods with Hop 7+"},
+    {"if": {"with": "nyla"}, "text": "With Nyla beside you, the squirrels stop hiding their acorns. Anyone with manners like hers must be harmless.", "how": "Search the Woods with Nyla"},
+  ],
+  owl: [
+    {"if": {"reading": 3}, "text": "Owl's lesson is long, but today you follow every word. He's so pleased he forgets to finish it.", "how": "Ask Professor Owl with Reading 3+"},
+    {"if": {"streak": 5}, "text": "On the fifth morning running, Owl calls you his best student. He has no other students. He says it with great feeling anyway.", "how": "Ask Professor Owl five days in a _x192"},
+    {"if": {"fail": "item"}, "text": "Owl looks at your empty paws. \"Hm,\" he says. He teaches you one very short lesson anyway, about acorns.", "how": "Ask Professor Owl with no acorn"},
+  ],
+  trail: [
+    {"if": {"sniff": 10}, "text": "You'd know her pawprint anywhere: small, neat, and always going somewhere on purpose.", "how": "Follow Nyla's Pawprints with Sniff 10+"},
+    {"if": {"moon": "new"}, "text": "The trail is faint today, the way everything is when there's no Moon. You walk it anyway, the way you'd walk a path you've known all your life.", "how": "Follow Nyla's Pawprints on a new-moon day"},
+  ],
+  glade: [
+    {"if": {"smarts": 7}, "text": "You work out which doors are for knocking and which are for whispering.", "how": "Flutter Around the Glade with Smarts 7+"},
+    {"if": {"after": "dust"}, "text": "Still sparkling with fairy dust, you're nearly the right size. A fairy child asks if you're a giant fairy. You tell her you're a bunny. She doesn't believe you.", "how": "Flutter Around the Glade right after catching fairy dust"},
+  ],
+  fairies: [
+    {"if": {"charm": 6}, "text": "The fairies set you a place at their table. It's a thimble. You love it.", "how": "Visit the Talent Fairies with Charm 6+"},
+    {"if": {"moonmagic": 2}, "text": "Iridessa says you have a little light-talent in you. You think it's just the moonlight. She says that's the same thing.", "how": "Visit the Talent Fairies with Moon magic 2+"},
+  ],
+  briar: [
+    {"if": {"with": "nyla"}, "text": "Briar Rose sings to the birds while she pours. Nyla sits up, ears forward, to listen. The birds sing to her too.", "how": "Visit Briar Rose with Nyla"},
+    {"if": {"moon": "full"}, "text": "On a full-moon day she pours your hot chocolate into a mug with a crescent moon on it. \"It felt right,\" she says.", "how": "Visit Briar Rose on a full-moon day"},
+  ],
+  hollow: [
+    {"if": {"sniff": 6}, "text": "You can find Bear's den by the smell of woodsmoke alone.", "how": "Explore Honey Hollow with Sniff 6+"},
+    {"if": {"after": "honey"}, "text": "You smell like their honey now, so the bees stop buzzing at you. You're part of the scenery.", "how": "Explore Honey Hollow right after asking the bees for honey"},
+  ],
+  coax: [
+    {"if": {"fail": "item"}, "text": "You kneel by the ferns with empty paws. Nyla's nose comes out, sniffs, and goes back in. Fair.", "how": "Coax Nyla out of the Ferns with no pupcake"},
+  ],
+  bridge: [
+    {"if": {"fail": "skill"}, "text": "You put one paw on the log. It wobbles. You take the paw back. The log seems relieved.", "how": "Try the Mossy Log Bridge before Balance 2"},
+  ],
+  moonwater: [
+    {"if": {"fail": "item"}, "text": "One petal floats in the jar, looking lonely. The moonlight waits for a second one.", "how": "Make Moon Water with fewer than 2 moonpetals"},
+  ],
+  hedgehog: [
+    {"if": {"fail": "item"}, "text": "Hazel counts your berries twice. \"Not quite enough,\" she says. \"Lovely berries, though.\"", "how": "Trade with Hazel with fewer than 4 berries"},
+  ],
+  bake: [
+    {"if": {"fail": "item"}, "text": "One berry. That's one very small pupcake, at best. Nyla would eat it. You decide she deserves better.", "how": "Bake Pupcakes with fewer than 2 berries"},
+  ],
+  footbridge: [
+    {"if": {"fail": "item"}, "text": "You stand at the brook and measure the gap with your eyes. Very well measured. Still no wood.", "how": "Build the Footbridge with no driftwood"},
+  ],
+  dew: [
+    {"if": {"fail": "soldout"}, "text": "Every blade of grass is dry. You lick one anyway, just in case. It's grass.", "how": "Sip Morning Dew when today's is gone"},
+  ],
+};
 
 const COND_TRAITS = ['hop', 'sniff', 'charm', 'smarts', 'grit'];
 const COND_BEAR = ['heart', 'strength', 'bravery'];
 const COND_FAILS = ['money', 'soldout', 'item', 'skill', 'bearTired', 'bearAsleep'];
-const COND_ICON = { trait: '💪', skill: '🎓', moon: '🌙', with: '🐾', bear: '🐻', after: '➡️', streak: '📅', fail: '🙈' };
+const COND_ICON = { without: '🐾', trait: '💪', skill: '🎓', moon: '🌙', with: '🐾', bear: '🐻', after: '➡️', streak: '📅', fail: '🙈' };
 const condKey = (id, i) => id + '#' + i;
 const condFound = (id, i) => !!(S.condFound && S.condFound[condKey(id, i)]);
 const condKind = k => (COND_TRAITS.includes(k) ? 'trait' : COND_BEAR.includes(k) ? 'bear' : SKILL_NAME[k] ? 'skill' : k);
@@ -2525,8 +2584,9 @@ function condHolds(a, c, fail) {
     if (fail && kind !== 'moon' && kind !== 'trait' && kind !== 'skill') return false;
     if (kind === 'trait' && lvl(L.stat[k] || 0) < v) return false;
     if (kind === 'skill' && skillLvl(k) < v) return false;
-    if (kind === 'moon' && moonIdx() !== (v === 'full' ? 4 : 0)) return false;
+    if (kind === 'moon' && (!U('moonphase') || moonIdx() !== (v === 'full' ? 4 : 0))) return false;
     if (kind === 'with' && !(v === 'nyla' ? L.nyla : v === 'bear' ? L.withBear : fellow(v))) return false;
+    if (kind === 'without' && (v === 'nyla' ? L.nyla : v === 'bear' ? L.withBear : fellow(v))) return false;
     if (kind === 'bear' && !(L.withBear && bearLvl(k) >= v)) return false;
     if (kind === 'after' && L.lastDone !== v) return false;
     if (kind === 'streak' && condStreak(a.id) < v) return false;
@@ -2552,12 +2612,14 @@ function condComplete(a) {
 }
 
 function failClass(a, why) {
-  if (!why || a.travel || a.far || a.photo || a.once || FINALE_FLAG[a.id] || /^finale/.test(a.id)) return null;
+  if (!why || a.far || a.photo || a.once || FINALE_FLAG[a.id] || /^finale/.test(a.id)) return null;
+  const skillRe = new RegExp('^Needs (' + Object.values(SKILL_NAME).join('|') + ') \\d');
+  if (a.travel) return skillRe.test(why) ? 'skill' : null;
   if (/Bear is worn out/.test(why)) return 'bearTired';
   if (/Bear is asleep|Wake him up/.test(why)) return 'bearAsleep';
   if (/left today$|^No more /.test(why)) return 'soldout';
   if (!/^Needs /.test(why)) return null;
-  if (new RegExp('^Needs (' + Object.values(SKILL_NAME).join('|') + ') \\d').test(why)) return 'skill';
+  if (skillRe.test(why)) return 'skill';
   if (/\b(coins?|crowns?|fare|apples|moon tokens?)\b/i.test(why)) return 'money';
   if (/^Needs (Bear|Nyla|Daisy|your storybook)/.test(why)) return null;
   return 'item';
@@ -2565,7 +2627,7 @@ function failClass(a, why) {
 const FAIL_WORDS = { money: 'not enough money', soldout: 'none left today', item: "you don't have what it needs", skill: 'not skilled enough yet', bearTired: "Bear's worn out", bearAsleep: "Bear's asleep" };
 
 function condAttempt(a, fr) {
-  story(`🙈 Tried to ${a.name.charAt(0).toLowerCase() + a.name.slice(1)}: ${FAIL_WORDS[fr]}.`, 'loop');
+  story(`🙈 Tried "${a.name}": ${FAIL_WORDS[fr]}.`, 'loop');
   (COND_LORE[a.id] || []).forEach((e, i) => { if (e.if.fail === fr && !condFound(a.id, i) && condHolds(a, e.if, fr)) condFind(a, i, e); });
 }
 
@@ -2584,6 +2646,7 @@ function condHow(a, c) {
     if (kind === 'trait') parts.push(`with ${STATS[k].name} ${v}+`);
     else if (kind === 'skill') parts.push(`at ${SKILL_NAME[k]} ${v}+`);
     else if (kind === 'moon') parts.push(v === 'full' ? 'on a full moon' : 'on a new moon');
+    else if (kind === 'without') parts.push(v === 'bear' ? 'without Bear' : 'without ' + (v === 'nyla' ? 'Nyla' : v));
     else if (kind === 'with') parts.push('with ' + (v === 'nyla' ? 'Nyla' : v === 'bear' ? 'Bear' : (FELLOW_DEFS.find(f => f[0] === v) || [, , , v])[3]));
     else if (kind === 'bear') parts.push(`with Bear, at his ${BEAR_STATS[k].name} ${v}+`);
     else if (kind === 'after') parts.push(`right after ${A[v].name}`);
@@ -2596,7 +2659,8 @@ function condHow(a, c) {
 }
 
 const condLabel = c => COND_ICON[c.fail ? 'fail' : condKind(Object.keys(c)[0])] || '📜';
-const condRows = id => (COND_LORE[id] || []).map((e, i) => [condLabel(e.if), e.text, condFound(id, i), (S.seenAt || {})['c:' + condKey(id, i)], condHow(A[id], e)]);
+
+const condRows = id => (COND_LORE[id] || []).map((e, i) => [condLabel(e.if), e.text, condFound(id, i), (S.seenAt || {})['c:' + condKey(id, i)], condHow(A[id], e), e.if.moon && !U('moonphase')]).filter(r => r[2] || !r[5]).map(r => r.slice(0, 5));
 
 function condProblems() {
   const out = [];
@@ -2611,14 +2675,14 @@ function condProblems() {
         const kind = condKind(k);
         if (kind === 'trait' || kind === 'skill' || kind === 'bear' || kind === 'streak') { if (!(Number.isFinite(v) && v > 0)) out.push(at + k + ' needs a positive number'); }
         else if (kind === 'moon') { if (v !== 'full' && v !== 'new') out.push(at + 'moon must be full or new'); }
-        else if (kind === 'with') { if (v !== 'nyla' && v !== 'bear' && !FELLOW_DEFS.some(f => f[0] === v)) out.push(at + '_x116 company ' + v); else if (v === 'bear' && !canBear(a)) out.push(at + 'Bear can\'t join this step'); }
+        else if (kind === 'with' || kind === 'without') { if (v !== 'nyla' && v !== 'bear' && !FELLOW_DEFS.some(f => f[0] === v)) out.push(at + '_x116 company ' + v); else if (v === 'bear' && a.nobear) out.push(at + 'Bear can\'t join this step'); }
         else if (kind === 'after') { if (!A[v]) out.push(at + '_x116 step ' + v); }
         else if (kind === 'fail') {
           if (!COND_FAILS.includes(v)) { out.push(at + '_x116 reason ' + v); continue; }
-          if (a.travel || a.far || a.photo || a.once || FINALE_FLAG[id] || /^finale/.test(id)) out.push(at + 'this step never makes attempts');
+          if (a.far || a.photo || a.once || FINALE_FLAG[id] || /^finale/.test(id) || (a.travel && v !== 'skill')) out.push(at + 'this step never makes attempts' + (a.travel ? ' (a path: only a skill gate)' : ''));
           if (v === 'soldout' && !a.limited && !a.good) out.push(at + 'soldout, but the step has no daily limit');
           if ((v === 'money' || v === 'item' || v === 'skill') && !a.can && !a.needs && !a.food) out.push(at + v + ', but the step has no requirement');
-          if ((v === 'bearTired' || v === 'bearAsleep') && !canBear(a)) out.push(at + v + ', but Bear can\'t join this step');
+          if ((v === 'bearTired' || v === 'bearAsleep') && a.nobear) out.push(at + v + ', but Bear can\'t join this step');
         }
         else out.push(at + '_x116 condition ' + k);
       }
@@ -2629,7 +2693,7 @@ function condProblems() {
 }
 
 const AFTER_LORE = { heart: { 20: "Every morning you come here first, out of habit. The stone is warm. The sky above it is whole." }, _x17: { 30: "You've watched the Moon rise from this blanket more times than anyone. Now you get to watch her stay." } };
-const loreText = (id, n, text) => (S.flags && S.flags._x161 && AFTER_LORE[id] && AFTER_LORE[id][n]) || text;
+const loreText = (id, n, text) => (S.flags && S.flags._x162 && AFTER_LORE[id] && AFTER_LORE[id][n]) || text;
 const bearDid = id => ((S.bearDone || {})[id] || 0);
 const bearTimesLabel = n => '🐻 with Bear, ' + timesLabel(n);
 function bwLoreRows(id) {
@@ -2719,8 +2783,8 @@ function renderActions() {
   { const all = hiddenWithLore(), here = all.filter(id => A[id].zone === viewZone).length;
     $('unhideLore').hidden = !all.length;
     $('unhideLore').textContent = `📜 Unhide steps with lore left (${here === all.length ? all.length : here + ' here, ' + all.length + ' in all'})`; }
-  if (_x218() && _x220(S.away.id)) {
-    const left = ORDER.some(id => _x219(A[id].zone) === S.away.id && !A[id].travel && visible(A[id]));
+  if (_x219() && _x221(S.away.id)) {
+    const left = ORDER.some(id => _x220(A[id].zone) === S.away.id && !A[id].travel && visible(A[id]));
     $('moreHint').textContent = left ? 'The end of this story. A step leaves the list once nothing is left to find in it: lore, a photo or a far-off. The rest are kept in the Lore book.'
       : 'The end of this story, and nothing is left to find here. Everything you found is in the Lore book. Close the book whenever you like.';
     $('moreHint').hidden = false;
@@ -2764,7 +2828,7 @@ function bearNote(a) {
     return k < 1 ? `<span class="c-bear">🐻 ${req}??? Try it with Bear.</span>` : `<span class="c-bear">🐻 ${req}<b>${esc(w.n)}</b> · knack ${k}: ${esc(bwFx(w, k))}</span>`;
   }
   if (BEAR_NONE.has(a.id) && !a.bearOnly) return `<span class="c-bear">🐻💤 No Bear's way here: a once-ever step</span>`;
-  const note = a.bear && a.bear.note ? a.bear.note : BEAR_TAGS[a.bear && a.bear.tag || '_x170'].note;
+  const note = a.bear && a.bear.note ? a.bear.note : BEAR_TAGS[a.bear && a.bear.tag || '_x171'].note;
   const k = knack(a.id);
   return `<span class="c-bear">🐻 ${a.bearOnly ? 'Bear required. ' : ''}${esc(note)}${k ? ` · knack ${k}` : ''}</span>`;
 }
@@ -2789,22 +2853,22 @@ function actExtra(a) {
     const g = goodState(a);
     h += `<span>${g.checked} of ${g.total} ${a.good.noun} checked · ${g.known ? Math.max(0, g.known - g.usedGood) + ' of ' + g.known + ' ' + a.good.goodNoun + ' left today' : 'no ' + a.good.goodNoun + ' ones found yet'}</span>`;
   }
-  if (a._x181) {
-    const k = S._x181.known.map((v, i) => (v ? `round ${i + 1}: ${v}` : null)).filter(Boolean);
+  if (a._x182) {
+    const k = S._x182.known.map((v, i) => (v ? `round ${i + 1}: ${v}` : null)).filter(Boolean);
     h += `<span>${k.length ? 'You remember ' + esc(k.join(', ')) : 'You have no idea which cup is which. Yet.'}</span>`;
   }
-  if (a._x188) {
-    const k = _x232.map((g, i) => {
-      const t = S._x188.tried[i], right = S._x188.ans[i];
-      if (t.includes(right)) return `${g}: ${_x233[right]}`;
-      if (t.length >= 2) return `${g}: ${_x233[right]}`;
-      return t.length ? `${g}: not ${t.map(x => _x233[x]).join(' or ')}` : null;
+  if (a._x189) {
+    const k = _x233.map((g, i) => {
+      const t = S._x189.tried[i], right = S._x189.ans[i];
+      if (t.includes(right)) return `${g}: ${_x234[right]}`;
+      if (t.length >= 2) return `${g}: ${_x234[right]}`;
+      return t.length ? `${g}: not ${t.map(x => _x234[x]).join(' or ')}` : null;
     }).filter(Boolean);
-    h += `<span>${k.length ? 'You remember: ' + esc(k.join(' · ')) : 'You have no idea what makes a Ripple _x188. Yet.'}</span>`;
+    h += `<span>${k.length ? 'You remember: ' + esc(k.join(' · ')) : 'You have no idea what makes a Ripple _x189. Yet.'}</span>`;
   }
-  if (a.far && a.far.length) h += `<span class="far">✦ For later. Needs: ${a.far.map(([_x190, ok]) => (ok() ? '✓ ' : '✗ ') + esc(_x190)).join(' · ')}</span>`;
+  if (a.far && a.far.length) h += `<span class="far">✦ For later. Needs: ${a.far.map(([_x191, ok]) => (ok() ? '✓ ' : '✗ ') + esc(_x191)).join(' · ')}</span>`;
   if (a.timeGate) { const [k, n] = a.timeGate, long = cost(a) > dayLen(); h += `<span class="far">⏳ ${long ? 'Too long for one day yet. ' : ''}It gets shorter as your ${SKILL_NAME[k]} grows (it's made for ${SKILL_NAME[k]} ${n}; yours is ${skillLvl(k)}).</span>`; }
-  if (a._x159) h += a._x159();
+  if (a._x160) h += a._x160();
   if (a.mystery) {
     const n = Math.min(a.mystery[0], S.mastery[a.id] || 0);
     h += solved(a) ? `<span class="ok">🔎 Solved: about ${Math.round(1 / (a.mystery[1] * (loreTier(a) ? 0.6 : 1)))}× faster</span>` : `<span>🔎 Mystery: ${n} of ${a.mystery[0]} times to figure it out</span>`;
@@ -2847,7 +2911,7 @@ function renderPlan() {
   $('plan').innerHTML = Q.map(e => {
     const a = A[e.id];
     const bwIc = canBear(a) && (e.bear || a.bearOnly) ? bwIcon(a) : '';
-    const bearBtn = canBear(a) ? `<button data-op="bear" aria-pressed="${!!(e.bear || a.bearOnly)}" aria-label="Do this with Bear" title="${_x245() ? 'Bear isn\'t here' : a.bearOnly ? 'Bear required' : 'Do this with Bear'}"${_x245() ? ' disabled' : ''}>🐻</button>` : '';
+    const bearBtn = canBear(a) ? `<button data-op="bear" aria-pressed="${!!(e.bear || a.bearOnly)}" aria-label="Do this with Bear" title="${_x246() ? 'Bear isn\'t here' : a.bearOnly ? 'Bear required' : 'Do this with Bear'}"${_x246() ? ' disabled' : ''}>🐻</button>` : '';
     return `<li class="step" data-uid="${e.uid}" title="Drag to move it in the plan">
       <span class="ico" aria-hidden="true">${a.icon}</span>
       <span class="nm"><span class="nmt">${esc(stepName(e, a))}</span> <span class="cnt" data-f="cnt"></span></span>
@@ -2999,14 +3063,14 @@ function renderStats() {
     $('bearStam').style.width = (L.bear ? (L.bearStam / max * 100) : 0) + '%';
     $('bearStamN').textContent = L.bear ? fmtDur(L.bearStam) + ' left' : 'asleep';
     $('bearJobRow').hidden = !S.flags.split; if ($('bearJob').value !== (S.bearJob || 'doors')) $('bearJob').value = S.bearJob || 'doors';
-    $('bearState').textContent = _x244() ? 'In the passenger cars' : bwAway() ? 'On an errand until dusk' : !L.bear ? 'Still asleep' : L.bearAsleep ? 'Napping' : L.bearStam <= 0 ? 'Worn out' : 'With you today';
+    $('bearState').textContent = _x245() ? 'In the passenger cars' : bwAway() ? 'On an errand until dusk' : !L.bear ? 'Still asleep' : L.bearAsleep ? 'Napping' : L.bearStam <= 0 ? 'Worn out' : 'With you today';
   }
 }
 const times = n => { n = n || 0; return n === 1 ? 'once' : n + ' times'; };
 let burrowSig = '';
 function renderBurrow() {
   if ($('burrowPanel').hidden) return;
-  const sig = JSON.stringify([S.stickers, S.stickerNew, U('painting'), S.gallery, S.paint, fame(), U('outfits'), S.outfits, S.flags._x26, L.outfit, S.signs._x193, U('candles'), S.spellbook, S.flags._x7, S.album, S.mastery.moonwater, S.mastery.spelljar, U('_x46'), U('photowall'), U('_x25'), S.drift, moonIdx(), PHOTO_SPOTS.map(sp => sp.known())]);
+  const sig = JSON.stringify([S.stickers, S.stickerNew, U('painting'), S.gallery, S.paint, fame(), U('outfits'), S.outfits, S.flags._x26, L.outfit, S.signs._x194, U('candles'), S.spellbook, S.flags._x7, S.album, S.mastery.moonwater, S.mastery.spelljar, U('_x46'), U('photowall'), U('_x25'), S.drift, moonIdx(), PHOTO_SPOTS.map(sp => sp.known())]);
   if (sig === burrowSig) return;
   burrowSig = sig;
   let h = '';
@@ -3125,7 +3189,7 @@ function loreLine(label, text, found, st, how) {
 }
 
 const LORE_BEATS = [
-  { t: 'A _x158 night', g: -1, have: () => true, html: () => PROLOGUE_INTRO },
+  { t: 'A _x159 night', g: -1, have: () => true, html: () => PROLOGUE_INTRO },
   { t: 'The strange light', g: -1, have: () => !!S.flags.held, html: () => beatHtml('The strange light') },
   { t: ACTS[0].name, g: 0, have: () => !!S.flags.held, html: () => ACTS[0].intro },
   { t: 'The first moonrise', g: 0, have: () => !!S.flags.firstMoonrise, html: () => beatHtml('The first moonrise') },
@@ -3215,7 +3279,7 @@ function keepsakes() {
   add(0, 'Korok seeds', `${nutSeeds()} found; Hazel weaves them into the biggest baskets`, nutSeeds());
   for (const sp of PHOTO_SPOTS) add(grp(sp.zone), (painted(sp.id) ? '🖼️ ' : '📸 ') + sp.name, sp.bonus + (painted(sp.id) ? ', twice over (painted)' : ''), has(sp.id));
   for (const o of FAR_DEFS) add(grp(o.zone), '✦ ' + o.name, FAR[o.key].text, farDone(o.id));
-  for (const [, key, nm, perk] of _x260) add('burrow', '🏆 ' + nm, perk, trophy(key));
+  for (const [, key, nm, perk] of _x261) add('burrow', '🏆 ' + nm, perk, trophy(key));
   return K;
 }
 
@@ -3261,7 +3325,7 @@ function openKeepsakesNow() {
   const pct = x => `+${Math.round((x - 1) * 100)}%`;
   const totals = STAT_KEYS.map(s => `${STATS[s].name} ${pct(mult(s))}`).join(' · ');
   const talent = (P('owl') >= 50 ? 1.5 : 1) * (farDone('farOwlBooks') ? 1.15 : 1) * (trophy('cup') ? 1.05 : 1);
-  const day = `Every day: ${fmtDur(BASE_DAY + HEALED_DAY * moonHealed() + dawnBonus() + (S.flags._x53 ? 40 : 0) + _x254())} (it started at ${fmtDur(BASE_DAY)})`;
+  const day = `Every day: ${fmtDur(BASE_DAY + HEALED_DAY * moonHealed() + dawnBonus() + (S.flags._x53 ? 40 : 0) + _x255())} (it started at ${fmtDur(BASE_DAY)})`;
   const groups = [['moon', 'The Moon']];
   for (let n = S.act; n >= 0; n--) groups.push([n, `Day ${n + 1} · ${worldName(n)}`]);
   for (const [k, side] of Object.entries(SIDES)) if (side.open()) groups.push([k, side.name + ' (side story)']);
@@ -3285,7 +3349,7 @@ function openLoreBookNow() {
 }
 function updateHeader() {
   audioWatch();
-  $('shelfBtn').hidden = !_x208();
+  $('shelfBtn').hidden = !_x209();
   const start = dayStart(), len = dayLen();
   $('clock').textContent = isFinite(len) ? fmtDur(len - L.time) : '';
   $('dayno').textContent = (inPrologue() ? 'The night before' : dayLabel()) + (!L.begun ? ' · ready to begin' : L.waiting ? ' · paused, plan finished' : '');
@@ -3301,7 +3365,7 @@ function updateHeader() {
   if ($('moonPill')._h !== mt) { $('moonPill').innerHTML = mt; $('moonPill')._h = mt; $('moonPill').title = `Today's moon: ${n}` + (mb > 0 ? `. Talent grows ${mb}% faster today.` : ''); }
   const bt = '✨ ' + fmtSecs(S.bank) + ' stored';
   if ($('bankPill').textContent !== bt) $('bankPill').textContent = bt;
-  for (const b of $('speed').children) { const v = +b.dataset.speed, book = v > 1 && _x218(); b.disabled = book || (v > 1 && S.bank <= 0); b.title = book ? 'Moonlight keeps while you\'re in a book: a book runs at 1×' : ''; }
+  for (const b of $('speed').children) { const v = +b.dataset.speed, book = v > 1 && _x219(); b.disabled = book || (v > 1 && S.bank <= 0); b.title = book ? 'Moonlight keeps while you\'re in a book: a book runs at 1×' : ''; }
 }
 
 function applyPanels() {
@@ -3315,14 +3379,14 @@ function render() {
   $('plan').classList.toggle('nopred', !U('predictor'));
   if (dirty.all) { applyPanels(); dirty.actions = dirty.plan = dirty.journal = dirty.signs = true; dirty.all = false; tabsSig = ''; }
   renderTabs();
-  $('addBear').hidden = !S.bear.unlocked; $('addBear').disabled = _x245(); $('addBear').title = _x245() ? 'Bear isn\'t here' : '';
+  $('addBear').hidden = !S.bear.unlocked; $('addBear').disabled = _x246(); $('addBear').title = _x246() ? 'Bear isn\'t here' : '';
   if (dirty.actions || actSig !== cardSig(cardOrder())) { renderActions(); dirty.actions = false; } else updateActions();
   if (dirty.plan) { renderPlan(); dirty.plan = false; } else updatePlan();
   const nowT = performance.now();
   $('predSum').hidden = !U('predictor');
   if (U('predictor') && (predDirty || nowT - predAt > 3000)) {
     prediction = predict(); predDirty = false; predAt = nowT;
-    const ps = predSummary(prediction).replace('🔮', '🔮 The seeing stone:') + _x250() + _x252();
+    const ps = predSummary(prediction).replace('🔮', '🔮 The seeing stone:') + _x251() + _x253();
     if ($('predSum').textContent !== ps) $('predSum').textContent = ps;
     S.queue.forEach((e, i) => {
       const li = $('plan').querySelector(`[data-uid="${e.uid}"] [data-f="pred"]`);
@@ -3437,7 +3501,7 @@ const BEAT_HTML = {
 };
 const beatHtml = (title, first) => BEAT_HTML[title](!!first);
 
-const BEAT_TITLES = new Set(["A _x158 night","The strange light","The first moonrise","Found her!","Aurora","Moonrise picnic"]);
+const BEAT_TITLES = new Set(["A _x159 night","The strange light","The first moonrise","Found her!","Aurora","Moonrise picnic"]);
 const nowStamp = () => ({ a: inPrologue() ? -1 : S.act, m: morningNo(), side: !inPrologue() && L && ZONES[L.zone].side ? ZONES[L.zone].side : null });
 function recordBeat(title, html) {
   S.beats = S.beats || [];
@@ -3481,102 +3545,102 @@ function awayEnter(a) { S.away = a; dirty.all = true; }
 function awayShow(html) { const el = $('away'); el.innerHTML = html; el.hidden = false; const c = $('awayClose'); if (c) c.onclick = () => awayLeave(); }
 function awayLeave() {
   if (!S.away) return;
-  if (S.away.kind === '_x131') _x203();
+  if (S.away.kind === '_x131') _x204();
   S.away = null; $('away').hidden = true; $('away').innerHTML = '';
   dirty.all = true; saveLocal(); render();
 }
-const _x208 = () => false;
-function _x206() {}
+const _x209 = () => false;
+function _x207() {}
+
+const _x215 = {};
+const _x216 = 3 * 60 * GAME_MIN_PER_SEC;
 
 const _x214 = {};
-const _x215 = 3 * 60 * GAME_MIN_PER_SEC;
-
-const _x213 = {};
-const _x218 = () => !!(typeof S !== 'undefined' && S && S.away && S.away.kind === 'book');
-const _x219 = z => (ZONES[z] && ZONES[z].side && _x214[ZONES[z].side] ? ZONES[z].side : null);
-const _x220 = id => !!(_x214[id] && _x214[id].done());
-let _x228 = null;
-const _x229 = {};
+const _x219 = () => !!(typeof S !== 'undefined' && S && S.away && S.away.kind === 'book');
+const _x220 = z => (ZONES[z] && ZONES[z].side && _x215[ZONES[z].side] ? ZONES[z].side : null);
+const _x221 = id => !!(_x215[id] && _x215[id].done());
+let _x229 = null;
+const _x230 = {};
 
 const firstPage = html => String(html).replace(/<p><b>New:<\/b>(?:(?!<p>)[\s\S])*<\/p>\s*$/, '');
-const _x211 = {};
-function _x216(id, fromIntro) {
-  const b = _x214[id];
-  if (!b || S.away || !SIDES[id] || !SIDES[id].open() || inPrologue() || S.revisit || _x245()) return;
+const _x212 = {};
+function _x217(id, fromIntro) {
+  const b = _x215[id];
+  if (!b || S.away || !SIDES[id] || !SIDES[id].open() || inPrologue() || S.revisit || _x246()) return;
   S.books = S.books || {};
   const bk = S.books[id] = S.books[id] || { queue: [], cal: null };
   if (!bk.cal) bk.cal = Object.fromEntries(SKILLS.map(([k]) => [k, skillN(k)]));
   const first = !bk.opens;
   bk.opens = (bk.opens || 0) + 1;
-  S.reached[_x221(id)] = true;
-  _x228 = { L, view: viewZone };
+  S.reached[_x222(id)] = true;
+  _x229 = { L, view: viewZone };
   if (b.onOpen) b.onOpen();
   S.mainQueue = S.queue; S.queue = bk.queue;
   awayEnter({ kind: 'book', id }); sfx('page');
-  L = _x229[id] || freshLoop(); delete _x229[id];
+  L = _x230[id] || freshLoop(); delete _x230[id];
   viewZone = L.zone; tabsSig = ''; predDirty = true; noticeSig = null; setSpeed(0); dirty.all = true; saveLocal(); render();
-  for (const r of _x226(id)) if (_x219(A[r].to) === id && A[r].effect) A[r].effect();
+  for (const r of _x227(id)) if (_x220(A[r].to) === id && A[r].effect) A[r].effect();
   if (first && b.intro) b.intro();
-  else if (first && !fromIntro && _x211[id]) { markSeen(id + 'Page'); showModal(_x211[id][0], firstPage(_x211[id][1]()), [['Begin', null]]); }
-  const lines = _x227(id);
+  else if (first && !fromIntro && _x212[id]) { markSeen(id + 'Page'); showModal(_x212[id][0], firstPage(_x212[id][1]()), [['Begin', null]]); }
+  const lines = _x228(id);
   if (lines.length) story('📖 ' + lines[(bk.opens - 1) % lines.length], 'story');
 }
 
 function settleAway() {
-  _x228 = null;
+  _x229 = null;
   if (!S.loreRead) { S.loreRead = {}; for (const id of ORDER) { const n = loreSeenN(A[id]); if (n) S.loreRead[id] = n; } }
-  const inBk = !!(S.away && S.away.kind === 'book' && _x214[S.away.id] && SIDES[S.away.id] && SIDES[S.away.id].open() && S.books && S.books[S.away.id]);
+  const inBk = !!(S.away && S.away.kind === 'book' && _x215[S.away.id] && SIDES[S.away.id] && SIDES[S.away.id].open() && S.books && S.books[S.away.id]);
   if (!inBk) { if (S.mainQueue) { S.queue = S.mainQueue; delete S.mainQueue; } S.away = null; }
 }
-function _x217() {
-  if (!_x218()) return;
+function _x218() {
+  if (!_x219()) return;
   sfx('page');
   const id = S.away.id;
-  S.books[id].queue = S.queue; _x229[id] = L;
+  S.books[id].queue = S.queue; _x230[id] = L;
   S.queue = S.mainQueue || []; delete S.mainQueue;
   S.away = null;
-  L = _x228 ? _x228.L : freshLoop(); viewZone = _x228 ? _x228.view : L.zone; _x228 = null; tabsSig = ''; predDirty = true; noticeSig = null; dirty.all = true; setSpeed(0); saveLocal(); render();
+  L = _x229 ? _x229.L : freshLoop(); viewZone = _x229 ? _x229.view : L.zone; _x229 = null; tabsSig = ''; predDirty = true; noticeSig = null; dirty.all = true; setSpeed(0); saveLocal(); render();
 }
-const _x221 = id => _x214[id].start ?? ZONES.findIndex(z => z.side === id);
-function _x222(l) {
-  const id = S.away.id, b = _x214[id];
-  l.zone = _x221(id); l.bear = !_x245(); l.bearStam = l.bear ? bearMax() : 0;
+const _x222 = id => _x215[id].start ?? ZONES.findIndex(z => z.side === id);
+function _x223(l) {
+  const id = S.away.id, b = _x215[id];
+  l.zone = _x222(id); l.bear = !_x246(); l.bearStam = l.bear ? bearMax() : 0;
   if (b.dawn) b.dawn(l);
 }
 
-const _x226 = id => ORDER.filter(r => { const a = A[r]; return a.travel && a.to != null && (_x219(a.zone) === id) !== (_x219(a.to) === id); });
-const _x227 = id => _x226(id).filter(r => _x219(A[r].to) === id).flatMap(r => (ACTION_LORE[r] || []).map(([, t]) => t));
+const _x227 = id => ORDER.filter(r => { const a = A[r]; return a.travel && a.to != null && (_x220(a.zone) === id) !== (_x220(a.to) === id); });
+const _x228 = id => _x227(id).filter(r => _x220(A[r].to) === id).flatMap(r => (ACTION_LORE[r] || []).map(([, t]) => t));
 
-const _x224 = a => !!(a.travel || (a.far && !farDone(a.id)) || a.photo || loreFor(a).some(r => !r.seen));
-function _x225(a) {
-  const bz = _x219(a.zone);
-  if (_x218()) {
+const _x225 = a => !!(a.travel || (a.far && !farDone(a.id)) || a.photo || loreFor(a).some(r => !r.seen));
+function _x226(a) {
+  const bz = _x220(a.zone);
+  if (_x219()) {
     const id = S.away.id;
     if (bz !== id) return false;
-    if (a.travel && a.to != null && _x219(a.to) !== id) return false;
-    return !_x220(id) || _x224(a);
+    if (a.travel && a.to != null && _x220(a.to) !== id) return false;
+    return !_x221(id) || _x225(a);
   }
-  if (a.travel && a.to != null && _x219(a.to)) return false;
-  return !bz || (!!a.anyZone && _x220(bz));
+  if (a.travel && a.to != null && _x220(a.to)) return false;
+  return !bz || (!!a.anyZone && _x221(bz));
 }
-const _x210 = {};
+const _x211 = {};
 
-function _x207({ cover, title, line, state, label, done, attr, off }) {
+function _x208({ cover, title, line, state, label, done, attr, off }) {
   const inner = `<span class="sc-cover" aria-hidden="true">${cover}</span><span class="sc-text"><b>${esc(title)}</b><span class="sc-line">${esc(line)}</span><span class="sc-state${done ? ' done' : ''}">${state}</span></span>${label ? `<span class="sc-go${done ? '' : ' primary'}">${label}</span>` : ''}`;
   return `<li>${off ? `<div class="shelf-card off">${inner}</div>` : `<button class="shelf-card" ${attr}>${inner}</button>`}</li>`;
 }
-function _x209() { return []; }
+function _x210() { return []; }
 
 { const done = new Set();
-  for (const id of ORDER) { const a = A[id], b = _x219(a.zone); if (a.track && b && !done.has(a.track) && TRACKS[a.track]) { done.add(a.track); TRACKS[a.track].k *= _x213[b] ?? 1; } } }
+  for (const id of ORDER) { const a = A[id], b = _x220(a.zone); if (a.track && b && !done.has(a.track) && TRACKS[a.track]) { done.add(a.track); TRACKS[a.track].k *= _x214[b] ?? 1; } } }
 
-for (const id of Object.keys(_x214)) for (const r of _x226(id)) if (BEAR_WAYS[r]) delete BEAR_WAYS[r];
+for (const id of Object.keys(_x215)) for (const r of _x227(id)) if (BEAR_WAYS[r]) delete BEAR_WAYS[r];
 
 const MUSIC = { acts: [{ name: 'The Hollow', url: '' }], books: {} };
 
 let AC = null, musicBus = null, sfxBus = null, noiseBuf = null;
 const sndLast = {};
-const SND_GAP = { sparkle: 2500, _x173: 4000, shimmer: 6000, sticker: 1800, dice: 3000, page: 1200, hmph: 2500, cheer: 4000 };
+const SND_GAP = { sparkle: 2500, _x174: 4000, shimmer: 6000, sticker: 1800, dice: 3000, page: 1200, hmph: 2500, cheer: 4000 };
 function audioStart() {
   if (AC) { if (AC.state === 'suspended') AC.resume(); return; }
   const C = window.AudioContext || window.webkitAudioContext; if (!C) return;
@@ -3620,15 +3684,15 @@ const hz = midi => 440 * Math.pow(2, (midi - 69) / 12);
 
 const SFX = {
   sparkle() { const t = AC.currentTime; [84, 88, 91, 96, 100].forEach((m, i) => voice(hz(m), t + i * 0.06, 0.35, { type: 'triangle', gain: 0.12 })); },
-  _x173() { const t = AC.currentTime; [[55, 0.35], [67, 0.16], [74, 0.08], [79, 0.05]].forEach(([m, g]) => voice(hz(m), t, 3.2, { gain: g, attack: 0.004 })); },
+  _x174() { const t = AC.currentTime; [[55, 0.35], [67, 0.16], [74, 0.08], [79, 0.05]].forEach(([m, g]) => voice(hz(m), t, 3.2, { gain: g, attack: 0.004 })); },
   shimmer() { const t = AC.currentTime; for (let i = 0; i < 9; i++) voice(hz(72 + [0, 4, 7, 11, 12, 16, 19, 23, 24][i]), t + i * 0.13, 1.6, { gain: 0.09, attack: 0.08, detune: (i % 2 ? 6 : -6) }); voice(hz(48), t, 2.4, { gain: 0.12, attack: 0.4, glide: hz(60) }); },
   sticker() { const t = AC.currentTime; noise(t, 0.16, { gain: 0.12, f0: 1800, f1: 5200, q: 2 }); voice(170, t + 0.2, 0.12, { gain: 0.3, glide: 110 }); voice(hz(88), t + 0.24, 0.25, { type: 'triangle', gain: 0.06 }); },
   dice(first) {
     const t = AC.currentTime; let k = 0;
     for (let i = 0; i < 7; i++) { k += 0.05 + Math.random() * 0.07; noise(t + k, 0.04, { gain: 0.18, f0: 1400 + Math.random() * 1600, q: 6 }); }
-    const at = t + k + 0.15, _x157 = first ? [72, 76, 79, 84, 88] : [79, 84];
-    _x157.forEach((m, i) => voice(hz(m), at + i * 0.09, first ? 0.9 : 0.5, { type: 'triangle', gain: first ? 0.12 : 0.08 }));
-    if (first) voice(hz(96), at + _x157.length * 0.09, 1.4, { gain: 0.07, attack: 0.02 });
+    const at = t + k + 0.15, _x158 = first ? [72, 76, 79, 84, 88] : [79, 84];
+    _x158.forEach((m, i) => voice(hz(m), at + i * 0.09, first ? 0.9 : 0.5, { type: 'triangle', gain: first ? 0.12 : 0.08 }));
+    if (first) voice(hz(96), at + _x158.length * 0.09, 1.4, { gain: 0.07, attack: 0.02 });
   },
   page() { const t = AC.currentTime; noise(t, 0.28, { gain: 0.14, f0: 900, f1: 3800, q: 0.8, attack: 0.04 }); noise(t + 0.22, 0.12, { gain: 0.08, type: 'lowpass', f0: 700 }); },
   hmph(silly) {
@@ -3654,8 +3718,8 @@ function audioWatch() {
 }
 
 let tdSnd = null;
-function _x204(r) {
-  if (!r || r.done || !sfxOn()) { _x205(); return; }
+function _x205(r) {
+  if (!r || r.done || !sfxOn()) { _x206(); return; }
   if (!tdSnd) {
     const eng = AC.createOscillator(), ef = AC.createBiquadFilter(), eg = AC.createGain();
     eng.type = 'sawtooth'; eng.frequency.value = 55; ef.type = 'lowpass'; ef.frequency.value = 400; eg.gain.value = 0.05;
@@ -3669,24 +3733,24 @@ function _x204(r) {
   tdSnd.eng.frequency.setTargetAtTime(55 + 30 * Math.min(1, Math.abs(r.vx || 0) / 200) + (r.drift ? 12 : 0), t, 0.1);
   tdSnd.sg.gain.setTargetAtTime(r.drift ? 0.07 : 0, t, 0.05);
 }
-function _x205() { if (!tdSnd) return; try { tdSnd.eng.stop(); tdSnd.sq.stop(); } catch (e) {  } tdSnd = null; }
+function _x206() { if (!tdSnd) return; try { tdSnd.eng.stop(); tdSnd.sq.stop(); } catch (e) {  } tdSnd = null; }
 
 const MODES = { ionian: [0, 2, 4, 5, 7, 9, 11], lydian: [0, 2, 4, 6, 7, 9, 11], dorian: [0, 2, 3, 5, 7, 9, 10], mixolydian: [0, 2, 4, 5, 7, 9, 10], aeolian: [0, 2, 3, 5, 7, 8, 10], penta: [0, 2, 4, 7, 9], pentaMinor: [0, 3, 5, 7, 10] };
 const WORLD_MODE = ['lydian', 'mixolydian', 'dorian', 'ionian', 'mixolydian', 'ionian', 'lydian', 'aeolian', 'dorian', 'aeolian', 'mixolydian', 'lydian'];
-const _x212 = {};
-const worldKey = () => (typeof S === 'undefined' || !S ? null : _x218() ? 'b:' + S.away.id : inPrologue() ? 'a:0' : 'a:' + S.act);
+const _x213 = {};
+const worldKey = () => (typeof S === 'undefined' || !S ? null : _x219() ? 'b:' + S.away.id : inPrologue() ? 'a:0' : 'a:' + S.act);
 function melodyFor(key) {
   let h = 2166136261; for (const c of key) h = Math.imul(h ^ c.charCodeAt(0), 16777619);
   const rnd = () => ((h = Math.imul(h ^ (h >>> 15), 2246822507) ^ Math.imul(h ^ (h >>> 13), 3266489909)) >>> 0) / 4294967296;
-  const [kind, id] = key.split(':'), mode = MODES[kind === 'b' ? _x212[id] || 'ionian' : WORLD_MODE[+id] || 'ionian'];
-  const root = 60 + Math.floor(rnd() * 7) - 3, _x157 = [];
+  const [kind, id] = key.split(':'), mode = MODES[kind === 'b' ? _x213[id] || 'ionian' : WORLD_MODE[+id] || 'ionian'];
+  const root = 60 + Math.floor(rnd() * 7) - 3, _x158 = [];
   let deg = 0;
   for (let i = 0; i < 16; i++) {
     deg = i === 15 ? 0 : Math.max(-2, Math.min(mode.length + 3, deg + [-2, -1, -1, 1, 1, 2, 0, 3][Math.floor(rnd() * 8)]));
     const oct = Math.floor(deg / mode.length), m = root + mode[((deg % mode.length) + mode.length) % mode.length] + 12 * oct;
-    _x157.push([m, i % 4 === 3 ? 2 : 1]);
+    _x158.push([m, i % 4 === 3 ? 2 : 1]);
   }
-  return { _x157, beat: 0.42 + rnd() * 0.12, bass: root - 24 };
+  return { _x158, beat: 0.42 + rnd() * 0.12, bass: root - 24 };
 }
 let mus = null;
 function musicTick() {
@@ -3696,17 +3760,17 @@ function musicTick() {
   if (!mus || mus.key !== key) mus = { key, tune: melodyFor(key), i: 0, at: AC.currentTime + 0.3 };
   const tune = mus.tune;
   while (mus.at < AC.currentTime + 1.5) {
-    const [m, len] = tune._x157[mus.i % tune._x157.length], dur = tune.beat * len;
+    const [m, len] = tune._x158[mus.i % tune._x158.length], dur = tune.beat * len;
     voice(hz(m + 12), mus.at, dur * 2.2, { gain: 0.09, attack: 0.005, bus: musicBus });
     voice(hz(m + 24), mus.at, dur * 0.8, { gain: 0.025, attack: 0.003, bus: musicBus });
     if (mus.i % 4 === 0) voice(hz(tune.bass + (mus.i % 8 === 0 ? 0 : 7)), mus.at, tune.beat * 4, { gain: 0.05, attack: 0.02, bus: musicBus });
     mus.at += dur; mus.i++;
-    if (mus.i % tune._x157.length === 0) mus.at += tune.beat * 2;
+    if (mus.i % tune._x158.length === 0) mus.at += tune.beat * 2;
   }
 }
 setInterval(musicTick, 500);
 
-const musicEntry = () => { if (typeof S === 'undefined' || !S || inPrologue()) return null; const e = _x218() ? MUSIC.books[S.away.id] : MUSIC.acts[S.act]; return e && e.url ? e : null; };
+const musicEntry = () => { if (typeof S === 'undefined' || !S || inPrologue()) return null; const e = _x219() ? MUSIC.books[S.away.id] : MUSIC.acts[S.act]; return e && e.url ? e : null; };
 function musicBtnShow() {
   const b = $('musicBtn'); if (!b) return;
   const e = musicEntry(); b.hidden = !e;
@@ -3791,7 +3855,7 @@ $('coachSkip').addEventListener('click', () => { S.tut = 99; saveSoon(); updateC
 const PROLOGUE_INTRO = '<p>It\'s a quiet night at the edge of Clover Meadow. Tomorrow is picnic night with Bear in Honey Hollow. Up above, the Moon looks pale and tired, thinner than you remember her. She\'s been getting dimmer for years. You stopped reading by her a long time ago.</p>' +
   '<p>Nyla is restless. You are not. It\'s time to get ready for bed.</p>';
 function intro() {
-  if (inPrologue()) recordBeat('A _x158 night', PROLOGUE_INTRO);
+  if (inPrologue()) recordBeat('A _x159 night', PROLOGUE_INTRO);
   showModal('Moonward', (inPrologue() ? PROLOGUE_INTRO : ACTS[S.act].intro) +
     (inPrologue()
       ? '<ul><li>Tap <b>+1</b> on a step under <b>Things to do</b> to add it to the plan.</li>' +
@@ -3806,8 +3870,8 @@ function intro() {
 let speed = 1;
 function setSpeed(v) {
   if (PRED) return;
-  if (_x218() && v > 1) v = 1;
-  speed = v; if (v && !_x218()) S.speed = v;
+  if (_x219() && v > 1) v = 1;
+  speed = v; if (v && !_x219()) S.speed = v;
   for (const b of $('speed').children) b.setAttribute('aria-pressed', String(+b.dataset.speed === v));
 }
 
@@ -3958,7 +4022,7 @@ $('burrow').addEventListener('click', ev => {
   if (add) { const box = add.closest('.candles'), v = k => box.querySelector(`[data-cpart="${k}"]`).value; addCandle({ c: v('c'), h: v('h'), l: v('l') }); return; }
   if (ev.target.matches && ev.target.matches('[data-paint-next]')) return;
   const w = ev.target.closest('[data-wear]');
-  if (w) { addToPlan('_x145' + w.dataset.wear, 1); toast('Added: Put On the ' + _x238[w.dataset.wear].name); render(); return; }
+  if (w) { addToPlan('_x145' + w.dataset.wear, 1); toast('Added: Put On the ' + _x239[w.dataset.wear].name); render(); return; }
   const k = ev.target.closest('[data-candle-key]');
   if (k) { const [c, h, l] = k.dataset.candleKey.split('|'); addCandle({ c, h, l }); }
 });
@@ -4041,9 +4105,9 @@ $('usePlan').addEventListener('click', () => { applyPlanNow(); dismissNotice('pl
 $('midTabs').addEventListener('click', ev => { const b = ev.target.closest('[data-mid]'); if (!b) return; $('mid').dataset.show = b.dataset.mid; for (const x of $('midTabs').children) x.setAttribute('aria-selected', String(x === b)); });
 $('beginBtn2').addEventListener('click', beginDay);
 $('restart').addEventListener('click', () => { endDay('restart'); render(); });
-$('shelfBtn').addEventListener('click', _x206);
-$('bookLeave').addEventListener('click', _x217);
-document.addEventListener('click', ev => { const t = ev.target.closest && ev.target.closest('[data-book]'); if (!t) return; $('modal').hidden = true; _x216(t.dataset.book); });
+$('shelfBtn').addEventListener('click', _x207);
+$('bookLeave').addEventListener('click', _x218);
+document.addEventListener('click', ev => { const t = ev.target.closest && ev.target.closest('[data-book]'); if (!t) return; $('modal').hidden = true; _x217(t.dataset.book); });
 $('clearPlan').addEventListener('click', () => {
   if (!S.queue.length) return;
   S.queue = []; planEdited();
@@ -4078,7 +4142,7 @@ function frame() {
   if (!running) S.bank = Math.min(maxBank(), S.bank + dt / 1000 * (L && L._x102 ? 1.5 : 1));
   else {
     let sp = speed;
-    if (_x218()) { sp = 1; S.bank = Math.min(maxBank(), S.bank + dt / 1000); }
+    if (_x219()) { sp = 1; S.bank = Math.min(maxBank(), S.bank + dt / 1000); }
     if (sp > 1 && S.bank <= 0) sp = 1;
     if (sp > 1) S.bank = Math.max(0, S.bank - (sp - 1) * dt / 1000 * (S.signs._x100 ? 0.75 : 1));
     step(dt / 1000 * GAME_MIN_PER_SEC * sp);
