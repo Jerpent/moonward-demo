@@ -107,6 +107,11 @@ details.panel[open] > summary h2::before { content: "▾ "; }
 .btn:hover { border-color: var(--moss); }
 .btn.primary { background: var(--moss); color: var(--moss-ink); border-color: var(--moss); }
 .btn.danger { color: var(--berry); }
+/* A moment's song: small and quiet, under the scene (and its Lore book and journal copies) */
+.songlink { margin: 8px 0 0; font-size: 12px; }
+.songlink a { color: var(--muted); text-decoration: none; border-bottom: 1px dotted var(--line); }
+.songlink a:hover { color: var(--moss); border-color: var(--moss); }
+#journal .songlink { margin: 2px 0 0; font-size: 11px; }
 .btn.bearbtn[aria-pressed="true"] { background: var(--bear); color: var(--panel); border-color: var(--bear); }
 
 /* Columns */
@@ -1741,6 +1746,7 @@ function story(text, kind = 'story') {
   if (PRED) return;
   const side = !inPrologue() && L && ZONES[L.zone].side ? SIDES[ZONES[L.zone].side].name : null;
   S.journal.unshift({ l: S.loop, t: text, k: kind, a: inPrologue() ? -1 : S.act, m: morningNo(), side });
+  const sk = journalSongKey(text); if (sk) songSeen(sk);
   if (S.journal.length > 160) S.journal.length = 160;
   dirty.journal = true;
 }
@@ -3149,7 +3155,8 @@ function renderJournal() {
     if (w.a !== cur) { cur = w.a; h += `<li class="dayhead">${cur < 0 ? 'The night before' : `Day ${cur + 1} · ${esc(worldName(cur))}`}</li>`; }
     const stamp = w.a < 0 ? '' : (w.m ? 'Morning ' + w.m : '') + (w.side ? ' · ' + w.side : '');
     const cls = j.k === 'loop' ? '' : j.k === 'big' ? 'big' : j.k === 'moon' ? 'moon' : j.k === 'bearline' ? 'bearline' : 'story';
-    h += `<li class="${cls}">${stamp ? `<span class="d">${esc(stamp)}</span>` : ''}${esc(j.t)}</li>`;
+    const sk = journalSongKey(j.t);
+    h += `<li class="${cls}">${stamp ? `<span class="d">${esc(stamp)}</span>` : ''}${esc(j.t)}${sk ? songIfHeard(sk) : ''}</li>`;
   }
   $('journal').innerHTML = h;
 }
@@ -3208,10 +3215,10 @@ function loreSection(group, heading, openByDefault) {
     let ok = false; try { ok = d.have(); } catch (e) { ok = false; }
     if (!ok) continue;
     const rec = (S.beats || []).find(b => b.t === d.t);
-    top += fold('m:' + d.t, false, 'beat', `${esc(d.t)}${rec ? ` <span class="when">${esc(whenText(rec))}</span>` : ''}`, d.html());
+    top += fold('m:' + d.t, false, 'beat', `${esc(d.t)}${rec ? ` <span class="when">${esc(whenText(rec))}</span>` : ''}`, d.html() + songIfHeard(d.t));
   }
   for (const b of (S.beats || []).filter(b => b.pop && (b.side || b.a) === group))
-    top += fold('m:' + b.t, false, 'beat', `${esc(b.t)} <span class="when">${esc(whenText(b))}</span>`, b.h);
+    top += fold('m:' + b.t, false, 'beat', `${esc(b.t)} <span class="when">${esc(whenText(b))}</span>`, b.h + songIfHeard(b.t));
   for (const id of Object.keys(TRACKS)) {
     if (trackGroup(id) !== group || !(MILESTONES[id] || []).length) continue;
     block(zoneOfTrack(id), 't:' + id, TRACKS[id].name, MILESTONES[id].filter(([at, text]) => !glowGone(text, !!S.seen[id + at])).map(([at, text]) => [at + '%', auroraText(text, at > BRIAR_REVEAL), P(id) >= at, seenAt[id + at]]));
@@ -3498,6 +3505,13 @@ function recordBeat(title, html) {
 }
 const markSeen = key => { S.seenAt = S.seenAt || {}; if (!S.seenAt[key]) S.seenAt[key] = nowStamp(); };
 
+const songOf = key => { const e = MOMENT_SONGS[key]; return e && e.url ? e : null; };
+const songLink = e => `<p class="songlink"><a href="${esc(e.url)}" target="_blank" rel="noopener" title="Opens in Spotify, in a new tab">♪ ${esc(e.artist)} — ${esc(e.title)}</a></p>`;
+const songHeard = key => !!(S.songs && S.songs[key]);
+function songSeen(key) { if (!songOf(key) || PRED) return ''; S.songs = S.songs || {}; S.songs[key] = 1; return songLink(songOf(key)); }
+const songIfHeard = key => (songHeard(key) && songOf(key) ? songLink(songOf(key)) : '');
+const journalSongKey = t => { for (const k of Object.keys(MOMENT_SONGS)) if (k.startsWith('j:') && t.startsWith(k.slice(2))) return k; return null; };
+
 const modalQ = [];
 
 document.addEventListener('click', ev => { const t = ev.target.closest && ev.target.closest('[data-sbpage]'); if (!t) return; stickerPage = t.dataset.sbpage; $('mBody').innerHTML = stickerBookHtml(); burrowSig = ''; saveSoon(); });
@@ -3506,7 +3520,7 @@ function showModal(title, html, btns) {
   if (PRED) return;
   if (!$('modal').hidden) { modalQ.push([title, html, btns]); return; }
   if (BEAT_TITLES.has(title) || ACTS.some(a => a.name === title)) recordBeat(title, html);
-  $('mTitle').textContent = title; $('mBody').innerHTML = html;
+  $('mTitle').textContent = title; $('mBody').innerHTML = html + songSeen(title);
   $('mBtns').innerHTML = '';
   btns.forEach(([label, fn], i) => {
     const b = document.createElement('button'); b.className = 'btn' + (i === 0 ? ' primary' : ''); b.textContent = label;
@@ -3623,6 +3637,8 @@ function _x211() { return []; }
 for (const id of Object.keys(_x216)) for (const r of _x228(id)) if (BEAR_WAYS[r]) delete BEAR_WAYS[r];
 
 const MUSIC = { acts: [{ name: 'The Hollow', url: '' }], books: {} };
+
+const MOMENT_SONGS = {};
 
 let AC = null, musicBus = null, sfxBus = null, noiseBuf = null;
 const sndLast = {};
