@@ -575,6 +575,8 @@ const focusMult = s => 1;
 const focusCost = a => 1;
 const _x244 = {};
 const _x245 = () => false;
+const _x283 = () => false;
+const _x284 = () => {};
 const CROPS = {};
 const farm = () => ({ rows: [] });
 const _x265 = () => [];
@@ -1959,6 +1961,7 @@ function complete(a, e) {
   }
   if (L._x279 === a.id) L._x281 = true;
   const invBefore = _x277() && !L._x282 ? Object.assign({}, L.inv) : null;
+  const _x285 = _x283() ? Object.assign({}, L.inv) : null;
   _x213(a); _x212(a);
   if (a.travel && L.inv.dust > 0) L.inv.dust--;
   if (a.food && !L.fed) { if (L.inv.lembread > 0) { L.inv.lembread--; L.fed = true; } else L.inv.seedcake -= a.food; }
@@ -1981,6 +1984,7 @@ function complete(a, e) {
     }
   } else if (eff) eff();
   if (invBefore) _x278(a, invBefore);
+  if (_x285) _x284(_x285);
   if (bw) bwApply(a, bw);
   if (a.travel) {
     L.zone = a.to;
