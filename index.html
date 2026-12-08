@@ -2510,63 +2510,49 @@ for (const [id, w] of Object.entries(BEAR_WAYS)) {
 
 const COND_LORE = {
   wander: [
-    {"if": {"sniff": 8}, "text": "Your nose finds all her napping spots: the sunny rock, the dip in the clover, the shade under Hazel's stall.", "how": "Search the Meadow for Nyla with Sniff 8+"},
-    {"if": {"after": "tortoise"}, "text": "Grandpa Tortoise calls \"Morning\" after you as you hop off. It takes him a while. It reaches you halfway across the meadow.", "how": "Search the Meadow right after asking Grandpa Tortoise"},
+    { if: { sniff: 4 }, text: "Your nose finds all her napping spots: the sunny rock, the dip in the clover, the shade under Hazel's stall." },
+    { if: { after: 'tortoise' }, text: "Grandpa Tortoise calls \"Morning\" after you as you hop off. It takes him a while. It reaches you halfway across the meadow.", how: "Search the Meadow right after asking Grandpa Tortoise" },
   ],
   tortoise: [
-    {"if": {"smarts": 5}, "text": "You ask your question, then sit down. The answer arrives on its own schedule, and it's a good one.", "how": "Ask Grandpa Tortoise with Smarts 5+"},
-    {"if": {"moon": "full"}, "text": "On a full-moon day, Grandpa Tortoise gives you the warm side of his rock, and says he saw the Moon this round once, when he was young. Yesterday, he says. Or the day before. It's hard to tell, at his age.", "how": "Ask Grandpa Tortoise on a full-moon day"},
+    { if: { smarts: 3 }, text: "You ask your question, then sit down. The answer arrives on its own schedule, and it's a good one." },
+    { if: { moon: 'full' }, text: "On a full-moon day, Grandpa Tortoise gives you the warm side of his rock, and says he saw the Moon this round once, when he was young. Yesterday, he says. Or the day before. It's hard to tell, at his age." },
   ],
   woods: [
-    {"if": {"hop": 7}, "text": "You hop the roots without looking down. You know which trees creak and which ones sigh.", "how": "Search the Woods with Hop 7+"},
-    {"if": {"with": "nyla"}, "text": "With Nyla beside you, the squirrels stop hiding their acorns. Anyone with manners like hers must be harmless.", "how": "Search the Woods with Nyla"},
+    { if: { hop: 4 }, text: "You hop the roots without looking down. You know which trees creak and which ones sigh." },
+    { if: { with: 'nyla' }, text: "With Nyla beside you, the squirrels stop hiding their acorns. Anyone with manners like hers must be harmless." },
   ],
   owl: [
-    {"if": {"reading": 3}, "text": "Owl's lesson is long, but today you follow every word. He's so pleased he forgets to finish it.", "how": "Ask Professor Owl with Reading 3+"},
-    {"if": {"streak": 5}, "text": "On the fifth morning running, Owl calls you his best student. He has no other students. He says it with great feeling anyway.", "how": "Ask Professor Owl five days in a _x192"},
-    {"if": {"fail": "item"}, "text": "Owl looks at your empty paws. \"Hm,\" he says. He teaches you one very short lesson anyway, about acorns.", "how": "Ask Professor Owl with no acorn"},
+    { if: { reading: 2 }, text: "Owl's lesson is long, but today you follow every word. He's so pleased he forgets to finish it." },
+    { if: { streak: 5 }, text: "On the fifth morning running, Owl calls you his best student. He has no other students. He says it with great feeling anyway." },
+    { if: { fail: 'item' }, text: "Owl looks at your empty paws. \"Hm,\" he says. He teaches you one very short lesson anyway, about acorns.", how: "Ask Professor Owl with no acorn" },
   ],
   trail: [
-    {"if": {"sniff": 10}, "text": "You'd know her pawprint anywhere: small, neat, and always going somewhere on purpose.", "how": "Follow Nyla's Pawprints with Sniff 10+"},
-    {"if": {"moon": "new"}, "text": "The trail is faint today, the way everything is when there's no Moon. You walk it anyway, the way you'd walk a path you've known all your life.", "how": "Follow Nyla's Pawprints on a new-moon day"},
+    { if: { sniff: 5 }, text: "You'd know her pawprint anywhere: small, neat, and always going somewhere on purpose." },
+    { if: { moon: 'new' }, text: "The trail is faint today, the way everything is when there's no Moon. You walk it anyway, the way you'd walk a path you've known all your life." },
   ],
   glade: [
-    {"if": {"smarts": 7}, "text": "You work out which doors are for knocking and which are for whispering.", "how": "Flutter Around the Glade with Smarts 7+"},
-    {"if": {"after": "dust"}, "text": "Still sparkling with fairy dust, you're nearly the right size. A fairy child asks if you're a giant fairy. You tell her you're a bunny. She doesn't believe you.", "how": "Flutter Around the Glade right after catching fairy dust"},
+    { if: { smarts: 4 }, text: "You work out which doors are for knocking and which are for whispering." },
+    { if: { after: 'dust' }, text: "Still sparkling with fairy dust, you're nearly the right size. A fairy child asks if you're a giant fairy. You tell her you're a bunny. She doesn't believe you.", how: "Flutter Around the Glade right after catching fairy dust" },
   ],
   fairies: [
-    {"if": {"charm": 6}, "text": "The fairies set you a place at their table. It's a thimble. You love it.", "how": "Visit the Talent Fairies with Charm 6+"},
-    {"if": {"moonmagic": 2}, "text": "Iridessa says you have a little light-talent in you. You think it's just the moonlight. She says that's the same thing.", "how": "Visit the Talent Fairies with Moon magic 2+"},
+    { if: { charm: 3 }, text: "The fairies set you a place at their table. It's a thimble. You love it." },
+    { if: { moonmagic: 1 }, text: "Iridessa says you have a little light-talent in you. You think it's just the moonlight. She says that's the same thing." },
   ],
   briar: [
-    {"if": {"with": "nyla"}, "text": "Briar Rose sings to the birds while she pours. Nyla sits up, ears forward, to listen. The birds sing to her too.", "how": "Visit Briar Rose with Nyla"},
-    {"if": {"moon": "full"}, "text": "On a full-moon day she pours your hot chocolate into a mug with a crescent moon on it. \"It felt right,\" she says.", "how": "Visit Briar Rose on a full-moon day"},
+    { if: { with: 'nyla' }, text: "Aurora sings to the birds while she pours. Nyla sits up, ears forward, to listen. The birds sing to her too." },
+    { if: { moon: 'full' }, text: "On a full-moon day she pours your hot chocolate into a mug with a crescent moon on it. \"It felt right,\" she says." },
   ],
   hollow: [
-    {"if": {"sniff": 6}, "text": "You can find Bear's den by the smell of woodsmoke alone.", "how": "Explore Honey Hollow with Sniff 6+"},
-    {"if": {"after": "honey"}, "text": "You smell like their honey now, so the bees stop buzzing at you. You're part of the scenery.", "how": "Explore Honey Hollow right after asking the bees for honey"},
+    { if: { sniff: 3 }, text: "You can find Bear's den by the smell of woodsmoke alone." },
+    { if: { after: 'honey' }, text: "You smell like their honey now, so the bees stop buzzing at you. You're part of the scenery.", how: "Explore Honey Hollow right after asking the bees for honey" },
   ],
-  coax: [
-    {"if": {"fail": "item"}, "text": "You kneel by the ferns with empty paws. Nyla's nose comes out, sniffs, and goes back in. Fair.", "how": "Coax Nyla out of the Ferns with no pupcake"},
-  ],
-  bridge: [
-    {"if": {"fail": "skill"}, "text": "You put one paw on the log. It wobbles. You take the paw back. The log seems relieved.", "how": "Try the Mossy Log Bridge before Balance 2"},
-  ],
-  moonwater: [
-    {"if": {"fail": "item"}, "text": "One petal floats in the jar, looking lonely. The moonlight waits for a second one.", "how": "Make Moon Water with fewer than 2 moonpetals"},
-  ],
-  hedgehog: [
-    {"if": {"fail": "item"}, "text": "Hazel counts your berries twice. \"Not quite enough,\" she says. \"Lovely berries, though.\"", "how": "Trade with Hazel with fewer than 4 berries"},
-  ],
-  bake: [
-    {"if": {"fail": "item"}, "text": "One berry. That's one very small pupcake, at best. Nyla would eat it. You decide she deserves better.", "how": "Bake Pupcakes with fewer than 2 berries"},
-  ],
-  footbridge: [
-    {"if": {"fail": "item"}, "text": "You stand at the brook and measure the gap with your eyes. Very well measured. Still no wood.", "how": "Build the Footbridge with no driftwood"},
-  ],
-  dew: [
-    {"if": {"fail": "soldout"}, "text": "Every blade of grass is dry. You lick one anyway, just in case. It's grass.", "how": "Sip Morning Dew when today's is gone"},
-  ],
+  coax:       [ { if: { fail: 'item' }, text: "You kneel by the ferns with empty paws. Nyla's nose comes out, sniffs, and goes back in. Fair.", how: "Coax Nyla out of the ferns with no pupcake" } ],
+  bridge:     [ { if: { fail: 'skill' }, text: "You put one paw on the log. It wobbles. You take the paw back. The log seems relieved.", how: "Try the mossy log bridge before Balance 2" } ],
+  moonwater:  [ { if: { fail: 'item' }, text: "One petal floats in the jar, looking lonely. The moonlight waits for a second one.", how: "Make moon water with fewer than 2 moonpetals" } ],
+  hedgehog:   [ { if: { fail: 'item' }, text: "Hazel counts your berries twice. \"Not quite enough,\" she says. \"Lovely berries, though.\"", how: "Trade with Hazel with fewer than 4 berries" } ],
+  bake:       [ { if: { fail: 'item' }, text: "One berry. That's one very small pupcake, at best. Nyla would eat it. You decide she deserves better.", how: "Bake pupcakes with fewer than 2 berries" } ],
+  footbridge: [ { if: { fail: 'item' }, text: "You stand at the brook and measure the gap with your eyes. Very well measured. Still no wood.", how: "Build the footbridge with no driftwood" } ],
+  dew:        [ { if: { fail: 'soldout' }, text: "Every blade of grass is dry. You lick one anyway, just in case. It's grass.", how: "Try to sip dew once it's all gone for the day" } ],
 };
 
 const COND_TRAITS = ['hop', 'sniff', 'charm', 'smarts', 'grit'];
